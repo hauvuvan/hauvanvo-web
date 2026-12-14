@@ -525,13 +525,29 @@
 
     .video-thumb {
       aspect-ratio: 16 / 9;
-      background: linear-gradient(135deg, #111827, #1e293b);
+      background: #111827;
+      background-size: cover;
+      background-position: center;
       color: #f8fafc;
-      padding: 16px;
+      padding: 14px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       position: relative;
+      overflow: hidden;
+    }
+
+    .video-thumb::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.45) 0%, rgba(0, 0, 0, 0.15) 50%, rgba(0, 0, 0, 0.6) 100%);
+      z-index: 0;
+    }
+
+    .video-thumb > * {
+      position: relative;
+      z-index: 1;
     }
 
     .video-badge-row {
@@ -828,8 +844,8 @@
         <div class="filter-pills" role="group" aria-label="Lọc video theo chủ đề">
           <button class="filter-pill" aria-pressed="true" data-filter="all">Tất cả</button>
           <button class="filter-pill" aria-pressed="false" data-filter="ai">Công nghệ &amp; AI</button>
-          <button class="filter-pill" aria-pressed="false" data-filter="macos">macOS &amp; Công cụ</button>
-          <button class="filter-pill" aria-pressed="false" data-filter="video">Sáng tạo nội dung</button>
+          <button class="filter-pill" aria-pressed="false" data-filter="tips">Mẹo &amp; Công cụ</button>
+          <button class="filter-pill" aria-pressed="false" data-filter="tiktok">TikTok</button>
         </div>
       </div>
 
@@ -857,38 +873,69 @@
   </footer>
 
   <script>
-    // Dễ dàng cập nhật danh sách video thật của bạn tại đây
+    // Video thật từ kênh YouTube @hauvanvo34 & TikTok @hauvanvo.ai
     const VIDEOS = [
       {
-        title: "Ứng dụng AI Agent để tự làm app macOS từ con số 0",
-        desc: "Cách mình dùng AI biến ý tưởng thành phần mềm hoàn chỉnh, ký chứng chỉ Apple và chia sẻ cho mọi người.",
+        title: "Dùng ChatGPT/Claude dựng video ngay trong CapCut — Hướng dẫn từ A đến Z",
+        desc: "Kết hợp AI viết kịch bản & dựng video tự động ngay trong CapCut Desktop.",
         category: "ai",
         platform: "YouTube",
-        duration: "Video chia sẻ",
-        url: "https://www.youtube.com/@hauvanvo34"
+        duration: "Xem video",
+        thumb: "https://i.ytimg.com/vi/s5hdYpSUaMs/hqdefault.jpg",
+        url: "https://www.youtube.com/watch?v=s5hdYpSUaMs"
       },
       {
-        title: "Chạy AI Local trên Mac: Ollama & những công cụ đáng dùng nhất",
-        desc: "Trải nghiệm các mô hình AI chạy trực tiếp trên Apple Silicon không tốn phí API.",
+        title: "Cách sử dụng Veo 3, Kling AI, Sora 2 & nhiều model AI miễn phí với Higgsfield.ai",
+        desc: "Tổng hợp cách trải nghiệm các model tạo video AI mới nhất hoàn toàn miễn phí.",
         category: "ai",
         platform: "YouTube",
-        duration: "Video chia sẻ",
-        url: "https://www.youtube.com/@hauvanvo34"
+        duration: "Xem video",
+        thumb: "https://i.ytimg.com/vi/2aP8bjrCpOU/hqdefault.jpg",
+        url: "https://www.youtube.com/watch?v=2aP8bjrCpOU"
       },
       {
-        title: "Chia sẻ MacSweep — App dọn ổ cứng Mac miễn phí mình tự làm",
-        desc: "Xem bản đồ dung lượng Treemap, dọn hàng chục GB cache CapCut, Ollama, Xcode & file trùng lặp an toàn.",
-        category: "macos",
-        platform: "TikTok",
-        duration: "Short",
-        url: "https://www.tiktok.com/@hauvanvo.ai"
+        title: "Hướng Dẫn Đăng Ký Perplexity Pro 1 Tháng Miễn Phí | Chi Tiết Từng Bước",
+        desc: "Cách nhận và tận dụng Perplexity Pro để tìm kiếm, nghiên cứu thông tin nhanh hơn.",
+        category: "ai",
+        platform: "YouTube",
+        duration: "Xem video",
+        thumb: "https://i.ytimg.com/vi/gqfiUTGoLHM/hqdefault.jpg",
+        url: "https://www.youtube.com/watch?v=gqfiUTGoLHM"
       },
       {
-        title: "Workflow dùng AI hỗ trợ quay & dựng video công nghệ nhanh gọn",
-        desc: "Từ khâu lên kịch bản, cắt khoảng lặng tự động đến xuất bản video ngắn.",
-        category: "video",
+        title: "Hướng Dẫn Đăng Ký Tài Khoản VEO3 45.000 Credit Miễn Phí",
+        desc: "Chi tiết từng bước tạo tài khoản để trải nghiệm tạo video chất lượng cao với Veo 3.",
+        category: "ai",
+        platform: "YouTube",
+        duration: "Xem video",
+        thumb: "https://i.ytimg.com/vi/tF94gVUFgRA/hqdefault.jpg",
+        url: "https://www.youtube.com/watch?v=tF94gVUFgRA"
+      },
+      {
+        title: "Cách xóa logo Sora trong video miễn phí siêu đơn giản",
+        desc: "Mẹo xử lý nhanh gọn cho các video AI ngắn trước khi biên tập.",
+        category: "tips",
+        platform: "YouTube",
+        duration: "Xem video",
+        thumb: "https://i.ytimg.com/vi/HR92cZUfJm4/hqdefault.jpg",
+        url: "https://www.youtube.com/watch?v=HR92cZUfJm4"
+      },
+      {
+        title: "Cách tải file Google Docs, Word bị chặn tải ở Google Drive siêu đơn giản",
+        desc: "Thủ thuật công nghệ nhanh giúp lưu tài liệu phục vụ học tập & công việc.",
+        category: "tips",
+        platform: "YouTube",
+        duration: "Xem video",
+        thumb: "https://i.ytimg.com/vi/nLiMbPKZttA/hqdefault.jpg",
+        url: "https://www.youtube.com/watch?v=nLiMbPKZttA"
+      },
+      {
+        title: "Video ngắn Công nghệ & AI hằng ngày trên TikTok @hauvanvo.ai",
+        desc: "Cập nhật nhanh các mẹo AI, phần mềm hay và thủ thuật máy tính dưới 60 giây.",
+        category: "tiktok",
         platform: "TikTok",
-        duration: "Short",
+        duration: "@hauvanvo.ai",
+        thumb: "",
         url: "https://www.tiktok.com/@hauvanvo.ai"
       }
     ];
@@ -911,6 +958,11 @@
 
         const thumb = document.createElement('div');
         thumb.className = 'video-thumb';
+        if (v.thumb) {
+          thumb.style.backgroundImage = `url(${v.thumb})`;
+        } else {
+          thumb.style.background = 'linear-gradient(135deg, #09090b, #1e293b)';
+        }
 
         const badgeRow = document.createElement('div');
         badgeRow.className = 'video-badge-row';
