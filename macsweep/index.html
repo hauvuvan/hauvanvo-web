@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>MacSweep — Dọn dẹp ổ cứng macOS tối giản &amp; an toàn | Hậu Văn Vở</title>
+  <meta name="description" content="Ứng dụng macOS native (SwiftUI) với Bản đồ ổ cứng Treemap, Quét file trùng lặp SHA-256, Dọn sâu Cache &amp; AI Models, Gỡ ứng dụng sạch sẽ. Đã ký Apple Developer ID &amp; Notarized.">
+  <meta name="author" content="Hậu Văn Vở">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://hauvanvo.com/macsweep/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="vi_VN">
+  <meta property="og:site_name" content="Hậu Văn Vở">
+  <meta property="og:title" content="MacSweep — Dọn dẹp ổ cứng macOS tối giản &amp; an toàn">
+  <meta property="og:description" content="Bản đồ ổ cứng Treemap, quét trùng lặp SHA-256, dọn sâu Cache Dev/AI và gỡ ứng dụng sạch sẽ cho macOS 14+ (M1–M4 &amp; Intel).">
+  <meta property="og:url" content="https://hauvanvo.com/macsweep/">
+  <meta property="og:image" content="https://hauvanvo.com/assets/macsweep-icon.webp">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="MacSweep — Dọn dẹp ổ cứng macOS tối giản &amp; an toàn">
+  <meta name="twitter:description" content="Công cụ dọn dẹp ổ cứng macOS miễn phí, đã ký Apple Developer ID &amp; Notarized.">
+  <meta name="twitter:image" content="https://hauvanvo.com/assets/macsweep-icon.webp">
+  <link rel="icon" type="image/webp" href="../assets/macsweep-icon.webp">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "MacSweep",
+        "operatingSystem": "macOS 14+",
+        "softwareVersion": "1.0.0",
+        "applicationCategory": "UtilitiesApplication",
+        "url": "https://hauvanvo.com/macsweep/",
+        "downloadUrl": "https://github.com/hauvuvan/MacSweep-Download/releases/download/v1.0.0/MacSweep-1.0.0-Installer.pkg",
+        "author": {
+          "@type": "Person",
+          "name": "Hậu Văn Vở",
+          "url": "https://hauvanvo.com/"
+        },
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Trang chủ", "item": "https://hauvanvo.com/" },
+          { "@type": "ListItem", "position": 2, "name": "MacSweep", "item": "https://hauvanvo.com/macsweep/" }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      color-scheme: light dark;
+
+      --bg-light: #ffffff;
+      --bg-dark: #09090b;
+      --surface-light: #fafafa;
+      --surface-dark: #111114;
+      --surface-elevated-light: #ffffff;
+      --surface-elevated-dark: #18181b;
+      --text-light: #09090b;
+      --text-dark: #fafafa;
+      --muted-light: #52525b;
+      --muted-dark: #a1a1aa;
+      --subtle-light: #71717a;
+      --subtle-dark: #71717a;
+      --border-light: rgba(9, 9, 11, 0.08);
+      --border-dark: rgba(250, 250, 250, 0.09);
+      --border-strong-light: rgba(9, 9, 11, 0.16);
+      --border-strong-dark: rgba(250, 250, 250, 0.18);
+      --accent-light: #0066ff;
+      --accent-dark: #3b82f6;
+      --header-bg-light: rgba(255, 255, 255, 0.84);
+      --header-bg-dark: rgba(9, 9, 11, 0.84);
+
+      --bg: var(--bg-light);
+      --surface: var(--surface-light);
+      --surface-elevated: var(--surface-elevated-light);
+      --text: var(--text-light);
+      --muted: var(--muted-light);
+      --subtle: var(--subtle-light);
+      --border: var(--border-light);
+      --border-strong: var(--border-strong-light);
+      --accent: var(--accent-light);
+      --header-bg: var(--header-bg-light);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: var(--bg-dark);
+        --surface: var(--surface-dark);
+        --surface-elevated: var(--surface-elevated-dark);
+        --text: var(--text-dark);
+        --muted: var(--muted-dark);
+        --subtle: var(--subtle-dark);
+        --border: var(--border-dark);
+        --border-strong: var(--border-strong-dark);
+        --accent: var(--accent-dark);
+        --header-bg: var(--header-bg-dark);
+      }
+    }
+
+    @supports (color: light-dark(white, black)) {
+      :root {
+        --bg: light-dark(var(--bg-light), var(--bg-dark));
+        --surface: light-dark(var(--surface-light), var(--surface-dark));
+        --surface-elevated: light-dark(var(--surface-elevated-light), var(--surface-elevated-dark));
+        --text: light-dark(var(--text-light), var(--text-dark));
+        --muted: light-dark(var(--muted-light), var(--muted-dark));
+        --subtle: light-dark(var(--subtle-light), var(--subtle-dark));
+        --border: light-dark(var(--border-light), var(--border-dark));
+        --border-strong: light-dark(var(--border-strong-light), var(--border-strong-dark));
+        --accent: light-dark(var(--accent-light), var(--accent-dark));
+        --header-bg: light-dark(var(--header-bg-light), var(--header-bg-dark));
+      }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      accent-color: var(--accent);
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", system-ui, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 6px;
+    }
+
+    .container {
+      width: min(1040px, 90vw);
+      margin-inline: auto;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--header-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      font-weight: 650;
+      font-size: 0.96rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      object-fit: cover;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-size: 0.875rem;
+      color: var(--muted);
+      transition: color 0.15s ease;
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .menu-toggle {
+      display: none;
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text);
+      place-items: center;
+      cursor: pointer;
+    }
+
+    .mobile-menu {
+      display: none;
+      border-top: 1px solid var(--border);
+      padding: 10px 5vw 16px;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .mobile-menu.open { display: flex; }
+
+    .mobile-menu a {
+      padding: 11px 12px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .mobile-menu a:hover { background: var(--surface); }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.875rem;
+      font-weight: 550;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      white-space: nowrap;
+      font-family: inherit;
+      transition: background-color 0.16s ease, border-color 0.16s ease, opacity 0.16s ease, transform 0.16s ease;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .btn:hover { transform: translateY(-1px); }
+    }
+
+    .btn-primary {
+      background: var(--text);
+      color: var(--bg);
+    }
+
+    .btn-primary:hover { opacity: 0.88; }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface);
+      border-color: var(--text);
+    }
+
+    .btn-lg {
+      padding: 12px 22px;
+      font-size: 0.94rem;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 72px 0 56px;
+      text-align: center;
+    }
+
+    .back-home {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      text-decoration: none;
+      margin-bottom: 18px;
+    }
+
+    .back-home:hover { color: var(--text); }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--muted);
+      margin-bottom: 22px;
+    }
+
+    .eyebrow-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #10b981;
+    }
+
+    h1 {
+      margin: 0 auto 18px;
+      max-width: 720px;
+      font-size: clamp(2.15rem, 5vw, 3.45rem);
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -0.038em;
+    }
+
+    .hero-sub {
+      margin: 0 auto 30px;
+      max-width: 560px;
+      font-size: 1.05rem;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .specs-line {
+      font-size: 0.8rem;
+      color: var(--subtle);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px 14px;
+    }
+
+    .specs-line a {
+      color: var(--muted);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .specs-line a:hover { color: var(--text); }
+
+    /* Interactive Preview Window */
+    .preview-shell {
+      margin: 52px auto 0;
+      max-width: 920px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: #111318;
+      color: #f4f4f5;
+      box-shadow: 0 32px 80px -28px rgba(0, 0, 0, 0.38);
+      overflow: hidden;
+      text-align: left;
+    }
+
+    .preview-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      background: #16181f;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      gap: 12px;
+    }
+
+    .traffic-lights {
+      display: flex;
+      gap: 7px;
+    }
+
+    .traffic-lights span {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    .preview-tabs {
+      display: flex;
+      gap: 4px;
+      background: rgba(255, 255, 255, 0.05);
+      padding: 3px;
+      border-radius: 8px;
+    }
+
+    .preview-tab {
+      background: transparent;
+      border: none;
+      color: #a1a1aa;
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 500;
+      padding: 5px 11px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .preview-tab[aria-selected="true"] {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+    }
+
+    .preview-body {
+      padding: 20px;
+      min-height: 290px;
+    }
+
+    .preview-pane { display: none; }
+    .preview-pane.active { display: block; }
+
+    .pane-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      font-size: 0.82rem;
+      color: #a1a1aa;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pane-meta strong { color: #ffffff; font-weight: 600; }
+
+    .treemap {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr 0.85fr;
+      grid-template-rows: 128px 104px;
+      gap: 5px;
+    }
+
+    .tm-tile {
+      border-radius: 7px;
+      padding: 11px 13px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .tm-tile strong { font-size: 0.84rem; font-weight: 600; }
+    .tm-tile span { opacity: 0.78; font-variant-numeric: tabular-nums; }
+
+    .tm-1 { grid-row: span 2; background: #2563eb; }
+    .tm-2 { background: #7c3aed; }
+    .tm-3 { background: #0d9488; }
+    .tm-4 { background: #dc2626; }
+    .tm-5 { background: #3f3f46; }
+
+    .list-preview {
+      display: flex;
+      flex-direction: column;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .list-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 14px;
+      font-size: 0.83rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      gap: 10px;
+    }
+
+    .list-row:last-child { border-bottom: none; }
+
+    .list-row small {
+      display: block;
+      color: #71717a;
+      font-size: 0.74rem;
+      margin-top: 2px;
+    }
+
+    .badge-keep, .badge-clean {
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-right: 10px;
+    }
+
+    .badge-keep { background: rgba(16, 185, 129, 0.16); color: #34d399; }
+    .badge-clean { background: rgba(245, 158, 11, 0.16); color: #fbbf24; }
+
+    .size-num {
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+      color: #e4e4e7;
+    }
+
+    /* Sections */
+    section {
+      padding: 68px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .section-head {
+      max-width: 540px;
+      margin-bottom: 40px;
+    }
+
+    .section-kicker {
+      font-size: 0.76rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .section-head h2 {
+      margin: 0 0 10px;
+      font-size: clamp(1.5rem, 3vw, 2.05rem);
+      font-weight: 700;
+      letter-spacing: -0.028em;
+      line-height: 1.2;
+    }
+
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    /* Hairline Bento Grid */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      background: var(--border);
+      gap: 1px;
+    }
+
+    .bento-cell {
+      background: var(--bg);
+      padding: 26px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: background-color 0.18s ease;
+    }
+
+    .bento-cell:hover { background: var(--surface); }
+
+    .icon-box {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .bento-cell h3 {
+      margin: 0;
+      font-size: 0.98rem;
+      font-weight: 620;
+    }
+
+    .bento-cell p {
+      margin: 0;
+      font-size: 0.87rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    /* Safety Strip */
+    .safety-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+
+    .safety-card {
+      padding-top: 16px;
+      border-top: 1px solid var(--border-strong);
+    }
+
+    .safety-num {
+      font-size: 0.75rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--subtle);
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .safety-card h3 {
+      margin: 0 0 6px;
+      font-size: 0.96rem;
+      font-weight: 620;
+    }
+
+    .safety-card p {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    /* Download Section */
+    .download-wrap {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 32px;
+      align-items: center;
+      padding: 34px;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .download-wrap h2 {
+      margin: 0 0 10px;
+      font-size: 1.6rem;
+      letter-spacing: -0.025em;
+    }
+
+    .download-wrap p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .download-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .dl-option {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 18px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-elevated);
+      text-decoration: none;
+      gap: 12px;
+      transition: border-color 0.16s ease, transform 0.16s ease;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .dl-option:hover {
+        transform: translateY(-1px);
+        border-color: var(--text);
+      }
+    }
+
+    .dl-option.primary-dl { border-color: var(--text); }
+
+    .dl-option strong {
+      display: block;
+      font-size: 0.9rem;
+    }
+
+    .dl-option span {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 30px 0 42px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      font-size: 0.84rem;
+      color: var(--subtle);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px 18px;
+    }
+
+    footer a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      color: var(--text);
+      text-decoration: underline;
+    }
+
+    @media (max-width: 860px) {
+      .bento-grid { grid-template-columns: repeat(2, 1fr); }
+      .safety-grid { grid-template-columns: repeat(2, 1fr); }
+      .download-wrap { grid-template-columns: 1fr; padding: 24px; }
+    }
+
+    @media (max-width: 680px) {
+      .nav-links,
+      .nav-cta { display: none; }
+      .menu-toggle { display: grid; }
+      .hero { padding: 48px 0 40px; }
+      section { padding: 48px 0; }
+      .bento-grid,
+      .safety-grid { grid-template-columns: 1fr; }
+      .treemap { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+      .tm-1 { grid-row: auto; grid-column: span 2; }
+      .preview-tabs { overflow-x: auto; max-width: 100%; }
+      .btn { min-height: 42px; }
+      .cta-row .btn { width: 100%; }
+      footer { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="../index.html" class="brand">
+        <img src="../assets/macsweep-icon.webp" alt="MacSweep" class="brand-icon">
+        <span>MacSweep</span>
+      </a>
+      <nav class="nav-links" aria-label="Điều hướng chính">
+        <a href="#features">Tính năng</a>
+        <a href="#safety">An toàn</a>
+        <a href="#download">Tải xuống</a>
+        <a href="../skills.html">Skill</a>
+        <a href="../index.html">Hậu Văn Vở</a>
+      </nav>
+      <div class="nav-right">
+        <a href="https://github.com/hauvuvan/MacSweep-Download/releases/download/v1.0.0/MacSweep-1.0.0-Installer.pkg" class="btn btn-primary nav-cta">
+          Tải v1.0.0
+        </a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Mở menu" aria-expanded="false" aria-controls="mobileMenu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/></svg>
+        </button>
+      </div>
+    </div>
+    <nav class="mobile-menu" id="mobileMenu" aria-label="Menu di động">
+      <a href="#features">Tính năng</a>
+      <a href="#safety">An toàn</a>
+      <a href="#download">Tải xuống</a>
+      <a href="../skills.html">Skill</a>
+      <a href="../index.html">Về trang chủ Hậu Văn Vở</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero container" style="border-top:none;">
+      <div>
+        <a href="../index.html" class="back-home">← Về trang chủ hauvanvo.com</a>
+      </div>
+
+      <div class="eyebrow">
+        <span class="eyebrow-dot" aria-hidden="true"></span>
+        <span>Apple Notarized · macOS 14+ · Universal M1–M4 &amp; Intel</span>
+      </div>
+
+      <h1>Dọn ổ cứng Mac gọn gàng, nhìn rõ từng GB.</h1>
+      <p class="hero-sub">
+        Ứng dụng viết bằng SwiftUI thuần cho macOS: vẽ bản đồ ô vuông Treemap, tìm file trùng lặp chuẩn SHA-256 và dọn cache Dev/AI mà luôn kiểm tra trước khi chuyển vào Thùng rác.
+      </p>
+
+      <div class="cta-row">
+        <a href="https://github.com/hauvuvan/MacSweep-Download/releases/download/v1.0.0/MacSweep-1.0.0-Installer.pkg" class="btn btn-primary btn-lg">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Tải bộ cài .PKG (2.8 MB)
+        </a>
+        <a href="https://github.com/hauvuvan/MacSweep-Download/releases/download/v1.0.0/MacSweep-1.0.0-Universal.dmg" class="btn btn-secondary btn-lg">
+          Tải file .DMG
+        </a>
+      </div>
+
+      <div class="specs-line">
+        <span>Miễn phí</span>
+        <span>·</span>
+        <span>Đã ký Apple Developer ID</span>
+        <span>·</span>
+        <a href="https://github.com/hauvuvan/MacSweep-Download/releases/tag/v1.0.0" target="_blank" rel="noopener">Xem bản phát hành trên GitHub</a>
+      </div>
+
+      <!-- Interactive Minimalist Preview -->
+      <div class="preview-shell" aria-label="Xem trước giao diện MacSweep">
+        <div class="preview-toolbar">
+          <div class="traffic-lights" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </div>
+          <div class="preview-tabs" role="tablist" aria-label="Chế độ xem trước">
+            <button class="preview-tab" role="tab" aria-selected="true" data-tab="treemap">Bản đồ Treemap</button>
+            <button class="preview-tab" role="tab" aria-selected="false" data-tab="deep">Dọn sâu</button>
+            <button class="preview-tab" role="tab" aria-selected="false" data-tab="dup">Trùng lặp SHA-256</button>
+          </div>
+          <span style="font-size:0.75rem;color:#71717a;">v1.0.0</span>
+        </div>
+
+        <div class="preview-body">
+          <div class="preview-pane active" data-pane="treemap" role="tabpanel">
+            <div class="pane-meta">
+              <span><strong>Home (~)</strong> · 142,0 GB đang sử dụng</span>
+              <span>Click ô vuông để đi sâu vào thư mục</span>
+            </div>
+            <div class="treemap">
+              <div class="tm-tile tm-1">
+                <div><strong>CapCut &amp; Raw Video</strong><span>~/Movies/CapCut</span></div>
+                <strong>46,8 GB · 33%</strong>
+              </div>
+              <div class="tm-tile tm-2">
+                <div><strong>DerivedData &amp; node_modules</strong><span>Code &amp; Dev</span></div>
+                <strong>39,4 GB</strong>
+              </div>
+              <div class="tm-tile tm-3">
+                <div><strong>Applications</strong><span>30 ứng dụng</span></div>
+                <strong>18,5 GB</strong>
+              </div>
+              <div class="tm-tile tm-4">
+                <div><strong>Ollama Models</strong><span>Model AI Local</span></div>
+                <strong>24,1 GB</strong>
+              </div>
+              <div class="tm-tile tm-5">
+                <div><strong>Downloads (.dmg)</strong><span>12 file</span></div>
+                <strong>13,2 GB</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="preview-pane" data-pane="deep" role="tabpanel">
+            <div class="pane-meta">
+              <span><strong>Dọn sâu dữ liệu nặng</strong> · 4 nhóm phát hiện</span>
+              <span>Xem trước trước khi chuyển vào Trash</span>
+            </div>
+            <div class="list-preview">
+              <div class="list-row">
+                <div><strong>CapCut Render Cache</strong><small>~/Movies/CapCut/User Data/Cache</small></div>
+                <div><span class="badge-clean">An toàn</span><span class="size-num">18,4 GB</span></div>
+              </div>
+              <div class="list-row">
+                <div><strong>Xcode DerivedData</strong><small>~/Library/Developer/Xcode/DerivedData</small></div>
+                <div><span class="badge-clean">An toàn</span><span class="size-num">14,2 GB</span></div>
+              </div>
+              <div class="list-row">
+                <div><strong>Telegram Media Cache</strong><small>~/Library/Containers/ru.keepcoder.Telegram</small></div>
+                <div><span class="badge-clean">An toàn</span><span class="size-num">6,8 GB</span></div>
+              </div>
+              <div class="list-row">
+                <div><strong>iOS Device Backup cũ</strong><small>~/Library/Application Support/MobileSync/Backup</small></div>
+                <div><span class="badge-keep">Tự chọn</span><span class="size-num">29,5 GB</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="preview-pane" data-pane="dup" role="tabpanel">
+            <div class="pane-meta">
+              <span><strong>Quét trùng lặp 3 tầng</strong> · Khớp 100% SHA-256</span>
+              <span>Quy tắc: Giữ bản mới nhất</span>
+            </div>
+            <div class="list-preview">
+              <div class="list-row">
+                <div><strong>footage_event_4k.mov</strong><small>~/Movies/Raw/footage_event_4k.mov</small></div>
+                <div><span class="badge-keep">Giữ lại</span><span class="size-num">4,20 GB</span></div>
+              </div>
+              <div class="list-row">
+                <div><strong>footage_event_4k (1).mov</strong><small>~/Downloads/footage_event_4k (1).mov</small></div>
+                <div><span class="badge-clean">Chuyển Trash</span><span class="size-num">4,20 GB</span></div>
+              </div>
+              <div class="list-row">
+                <div><strong>Xcode_16_RC.xip</strong><small>~/Desktop/Xcode_16_RC.xip</small></div>
+                <div><span class="badge-clean">Chuyển Trash</span><span class="size-num">7,85 GB</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="container">
+      <div class="section-head">
+        <div class="section-kicker">Tính năng</div>
+        <h2>Đủ mọi công cụ cần thiết cho macOS.</h2>
+        <p>Khởi động nhanh, không chạy tiến trình nền ngốn RAM.</p>
+      </div>
+
+      <div class="bento-grid">
+        <article class="bento-cell">
+          <div class="icon-box" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="8" height="18" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg>
+          </div>
+          <h3>Bản đồ ổ cứng Treemap</h3>
+          <p>Các ô vuông tỷ lệ theo dung lượng thật. Bấm vào từng thư mục để đi sâu và xử lý file nặng ngay tại chỗ.</p>
+        </article>
+
+        <article class="bento-cell">
+          <div class="icon-box" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          </div>
+          <h3>Quét trùng lặp SHA-256</h3>
+          <p>So khớp kích thước, hash đầu/cuối rồi tới SHA-256 toàn file. Luôn giữ lại 1 bản gốc và cảnh báo nếu chọn xóa hết.</p>
+        </article>
+
+        <article class="bento-cell">
+          <div class="icon-box" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4"/></svg>
+          </div>
+          <h3>Dọn sâu dữ liệu nặng</h3>
+          <p>Tìm nhanh cache CapCut, Adobe, model AI (Ollama, HuggingFace, LM Studio), Telegram, Zalo, Discord và iOS Backup.</p>
+        </article>
+
+        <article class="bento-cell">
+          <div class="icon-box" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          </div>
+          <h3>Dữ liệu Lập trình viên</h3>
+          <p>Xcode DerivedData, Archives, Homebrew, npm/pnpm/Yarn/Bun, pip/uv, Go, Cargo, Docker và quét <code>node_modules</code>.</p>
+        </article>
+
+        <article class="bento-cell">
+          <div class="icon-box" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+          </div>
+          <h3>File lớn &amp; Gỡ app sạch sẽ</h3>
+          <p>Lọc bộ cài <code>.dmg/.pkg</code>, file Downloads cũ quá 30 ngày, và gỡ app kèm toàn bộ file cấu hình sót trong <code>~/Library</code>.</p>
+        </article>
+
+        <article class="bento-cell">
+          <div class="icon-box" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="4" width="20" height="16" rx="2"/><line x1="2" y1="9" x2="22" y2="9"/></svg>
+          </div>
+          <h3>Menu Bar &amp; Thùng rác</h3>
+          <p>Theo dõi dung lượng trống trên thanh trạng thái macOS, cảnh báo khi ổ đầy &gt; 85% và dọn sạch Thùng rác 2 bước.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="safety" class="container">
+      <div class="section-head">
+        <div class="section-kicker">An toàn dữ liệu</div>
+        <h2>Kiểm tra kỹ trước khi xóa.</h2>
+      </div>
+
+      <div class="safety-grid">
+        <div class="safety-card">
+          <span class="safety-num">01</span>
+          <h3>Luôn xem trước</h3>
+          <p>Hiển thị đầy đủ danh sách đường dẫn và tổng dung lượng trước khi xác nhận.</p>
+        </div>
+        <div class="safety-card">
+          <span class="safety-num">02</span>
+          <h3>Chuyển vào Thùng rác</h3>
+          <p>Mọi file dọn đều đi qua Thùng rác macOS để bạn luôn khôi phục được bằng Put Back.</p>
+        </div>
+        <div class="safety-card">
+          <span class="safety-num">03</span>
+          <h3>Chặn vùng hệ thống</h3>
+          <p>Khóa cứng <code>/System</code>, <code>/usr</code>, <code>~/Library</code> gốc để tránh xóa nhầm.</p>
+        </div>
+        <div class="safety-card">
+          <span class="safety-num">04</span>
+          <h3>Apple Notarized</h3>
+          <p>Đã ký chứng chỉ Developer ID và công chứng bởi Apple Notary Service.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="download" class="container">
+      <div class="download-wrap">
+        <div>
+          <div class="section-kicker">Tải xuống</div>
+          <h2>Sẵn sàng cài đặt cho mọi máy Mac.</h2>
+          <p>Hỗ trợ macOS 14 Sonoma trở lên trên cả chip Apple Silicon (M1–M4) và Intel. Hoàn toàn miễn phí.</p>
+        </div>
+
+        <div class="download-actions">
+          <a href="https://github.com/hauvuvan/MacSweep-Download/releases/download/v1.0.0/MacSweep-1.0.0-Installer.pkg" class="dl-option primary-dl">
+            <div>
+              <strong>MacSweep-1.0.0-Installer.pkg</strong>
+              <span>Khuyên dùng · Tự động cài vào /Applications (2.8 MB)</span>
+            </div>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          </a>
+
+          <a href="https://github.com/hauvuvan/MacSweep-Download/releases/download/v1.0.0/MacSweep-1.0.0-Universal.dmg" class="dl-option">
+            <div>
+              <strong>MacSweep-1.0.0-Universal.dmg</strong>
+              <span>Ảnh đĩa kéo thả thủ công (3.2 MB)</span>
+            </div>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container">
+    <span>MacSweep v1.0.0 · Tạo bởi <strong>Hậu Văn Vở &amp; AI</strong></span>
+    <div class="footer-links">
+      <a href="../index.html">Trang chủ</a>
+      <a href="../skills.html">Skill</a>
+      <a href="https://github.com/hauvuvan/MacSweep-Download/releases/tag/v1.0.0" target="_blank" rel="noopener">GitHub Releases ↗</a>
+    </div>
+  </footer>
+
+  <script>
+    const tabs = document.querySelectorAll('.preview-tab');
+    const panes = document.querySelectorAll('.preview-pane');
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const target = tab.dataset.tab;
+        tabs.forEach((t) => t.setAttribute('aria-selected', String(t === tab)));
+        panes.forEach((p) => p.classList.toggle('active', p.dataset.pane === target));
+      });
+    });
+
+    const menuToggle = document.getElementById('menuToggle');
+    const mobileMenu = document.getElementById('mobileMenu');
+    if (menuToggle && mobileMenu) {
+      menuToggle.addEventListener('click', () => {
+        const isOpen = mobileMenu.classList.toggle('open');
+        menuToggle.setAttribute('aria-expanded', String(isOpen));
+      });
+      mobileMenu.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.remove('open');
+          menuToggle.setAttribute('aria-expanded', 'false');
+        });
+      });
+    }
+  </script>
+</body>
+</html>
