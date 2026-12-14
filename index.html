@@ -134,16 +134,28 @@
       letter-spacing: -0.02em;
     }
 
-    .avatar-dot {
+    .brand-avatar {
       width: 28px;
       height: 28px;
       border-radius: 50%;
-      background: linear-gradient(135deg, #0066ff, #00c6b8);
-      color: #ffffff;
-      display: grid;
-      place-items: center;
-      font-size: 0.78rem;
-      font-weight: 700;
+      object-fit: cover;
+      border: 1px solid var(--border);
+    }
+
+    .about-photo {
+      margin: 0 0 18px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .about-photo img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
     }
 
     .nav-links {
@@ -703,7 +715,7 @@
   <header>
     <div class="container nav">
       <a href="#" class="brand">
-        <span class="avatar-dot" aria-hidden="true">H</span>
+        <img src="assets/hauvanvo-avatar.webp" alt="Hậu Văn Vở" class="brand-avatar">
         <span>Hậu Văn Vở</span>
       </a>
       <nav class="nav-links" aria-label="Điều hướng chính">
@@ -771,11 +783,14 @@
 
       <div class="about-grid">
         <div class="about-copy">
+          <figure class="about-photo">
+            <img src="assets/hauvanvo-portrait.webp" alt="Hậu Văn Vở — AI: Shaping Human-Centered Innovation" loading="lazy">
+          </figure>
           <p>
             Mình dành thời gian trải nghiệm các công cụ AI mới, tự động hóa công việc và công nghệ trên macOS, sau đó đúc kết lại thành những video ngắn gọn, dễ áp dụng ngay.
           </p>
           <p>
-            Thỉnh thoảng khi gặp vấn đề chưa có công cụ ưng ý, mình kết hợp cùng AI làm ra luôn phần mềm nhỏ để dùng và chia sẻ miễn phí lại cho cộng đồng (như <strong>MacSweep</strong>).
+            Thỉnh thoảng khi gặp vấn đề chưa có công cụ ưng ý, mình kết hợp cùng AI làm ra luôn phần mềm nhỏ để dùng và chia sẻ miễn phí lại cho cộng đồng (như <strong>MacSweep</strong>, <strong>PDFLabs</strong>).
           </p>
         </div>
 

@@ -134,16 +134,12 @@
       letter-spacing: -0.02em;
     }
 
-    .avatar-dot {
+    .brand-avatar {
       width: 28px;
       height: 28px;
       border-radius: 50%;
-      background: linear-gradient(135deg, #0066ff, #00c6b8);
-      color: #ffffff;
-      display: grid;
-      place-items: center;
-      font-size: 0.78rem;
-      font-weight: 700;
+      object-fit: cover;
+      border: 1px solid var(--border);
     }
 
     .nav-links {
@@ -588,7 +584,7 @@
   <header>
     <div class="container nav">
       <a href="index.html" class="brand">
-        <span class="avatar-dot" aria-hidden="true">H</span>
+        <img src="assets/hauvanvo-avatar.webp" alt="Hậu Văn Vở" class="brand-avatar">
         <span>Hậu Văn Vở</span>
       </a>
       <nav class="nav-links" aria-label="Điều hướng chính">
