@@ -588,76 +588,8 @@
   </footer>
 
   <script>
-    // Dễ dàng thêm / sửa các AI Skill của bạn tại đây
-    const SKILLS = [
-      {
-        title: "Xây dựng App macOS Native (SwiftUI)",
-        category: "dev",
-        categoryLabel: "Lập trình & App",
-        tool: "Antigravity / Claude / GPT",
-        desc: "Skill định hướng AI viết ứng dụng macOS SwiftUI sạch sẽ, an toàn với dữ liệu người dùng và đóng gói được thành .pkg/.dmg.",
-        prompt: `Bạn là kỹ sư macOS SwiftUI senior. Khi thiết kế công cụ hệ thống:
-1. Luôn ưu tiên an toàn dữ liệu: quét xem trước (Dry-run) trước khi thực hiện thay đổi, dùng FileManager.trashItem thay cho xóa vĩnh viễn.
-2. Tách rõ Models, Services (chạy nền bằng Task.detached) và SwiftUI Views.
-3. Hỗ trợ Universal Binary (arm64 + x86_64) và giữ giao diện tối giản chuẩn macOS.`
-      },
-      {
-        title: "Phân tích & Tái tạo Phong cách Video Ngắn",
-        category: "video",
-        categoryLabel: "Video & Nội dung",
-        tool: "CapCut + Whisper + AI",
-        desc: "Tách nhịp cắt, kiểu chữ, vị trí Safe Zone 9:16 và cấu trúc hook 3 giây đầu từ video mẫu để dựng lại nhanh.",
-        prompt: `Hãy phân tích video tham chiếu theo cấu trúc:
-- Hook 3 giây đầu (hình ảnh, âm thanh, câu mở đầu).
-- Nhịp cắt (trung bình bao nhiêu giây/cảnh) & B-roll minh họa.
-- Typography & Safe Zone TikTok/Reels 9:16 (tránh vùng chữ bị che trên/dưới).
-- Đề xuất kịch bản dựng lại theo chủ đề Công nghệ & AI.`
-      },
-      {
-        title: "Viết Kịch bản Video Công nghệ 60 Giây",
-        category: "video",
-        categoryLabel: "Video & Nội dung",
-        tool: "ChatGPT / Claude",
-        desc: "Biến một công cụ hoặc mẹo AI mới thành kịch bản ngắn gọn, dễ hiểu cho người mới, có điểm nhấn giữ chân người xem.",
-        prompt: `Chuyển chủ đề công nghệ sau thành kịch bản video ngắn 45–60 giây:
-1. Mở đầu bằng 1 vấn đề ai cũng gặp (không chào hỏi dài dòng).
-2. Giải pháp bằng công cụ/AI cụ thể (tối đa 3 bước thao tác).
-3. Kết quả thực tế trước/sau & lời kêu gọi ngắn gọn.`
-      },
-      {
-        title: "Thiết kế Landing Page Tối giản (Minimalist)",
-        category: "dev",
-        categoryLabel: "Lập trình & App",
-        tool: "Antigravity / Modern Web",
-        desc: "Tạo trang web giới thiệu sản phẩm hoặc cá nhân theo phong cách tối giản, tự động Sáng/Tối và chuẩn truy cập.",
-        prompt: `Thiết kế trang web HTML/CSS/JS thuần theo phong cách minimalist:
-- Hỗ trợ color-scheme: light dark và light-dark() tự động theo hệ thống.
-- Dùng lưới đường viền mảnh 1px, khoảng thở rộng, icon SVG nét mảnh đồng bộ.
-- Tôn trọng prefers-reduced-motion và không phụ thuộc thư viện nặng.`
-      },
-      {
-        title: "Tóm tắt & Rút trích Hành động từ Tài liệu Dài",
-        category: "research",
-        categoryLabel: "Nghiên cứu & Tài liệu",
-        tool: "Perplexity / NotebookLM / Claude",
-        desc: "Đọc nhanh bài viết kỹ thuật, tài liệu API hoặc video dài để lấy đúng phần áp dụng được ngay.",
-        prompt: `Đọc nội dung sau và trình bày ngắn gọn theo 3 mục:
-1. Ý cốt lõi nhất (tối đa 3 gạch đầu dòng).
-2. Những điểm mới / khác biệt so với cách làm cũ.
-3. Các bước có thể thử nghiệm ngay trong 10 phút tới.`
-      },
-      {
-        title: "Review & Tối ưu Prompt trước khi Chạy Hàng loạt",
-        category: "auto",
-        categoryLabel: "Tự động hóa",
-        tool: "AI Agent / Workflow",
-        desc: "Kiểm tra prompt để loại bỏ chỗ mơ hồ, chuẩn hóa định dạng đầu ra JSON/Markdown trước khi đưa vào tự động hóa.",
-        prompt: `Hãy rà soát prompt dưới đây như một kỹ sư Prompt Engineering:
-- Chỉ ra các điểm mơ hồ có thể khiến AI trả lời sai định dạng.
-- Bổ sung điều kiện biên (edge cases) và ví dụ đầu ra mong muốn.
-- Viết lại phiên bản gọn hơn nhưng chính xác hơn.`
-      }
-    ];
+    // Thêm các AI Skill của bạn tại đây
+    const SKILLS = [];
 
     const grid = document.getElementById('skillsGrid');
     const searchInput = document.getElementById('skillSearch');
@@ -710,7 +642,9 @@
         const empty = document.createElement('div');
         empty.className = 'empty-state';
         empty.style.gridColumn = '1 / -1';
-        empty.textContent = 'Không tìm thấy skill nào phù hợp với từ khóa của bạn.';
+        empty.textContent = SKILLS.length === 0
+          ? 'Đang cập nhật các AI Skill thực tế — quay lại sau nhé.'
+          : 'Không tìm thấy skill nào phù hợp với từ khóa của bạn.';
         grid.appendChild(empty);
         return;
       }
