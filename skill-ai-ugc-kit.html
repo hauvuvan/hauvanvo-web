@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>AI UGC Kit Playbook — Làm video nhân vật AI giữ nguyên khuôn mặt | Hậu Văn Vở</title>
+  <meta name="description" content="Hướng dẫn 8 chương / 27 bước / 18 prompt làm video AI UGC giữ nguyên khuôn mặt và giọng nói xuyên suốt bằng Google Flow, Seedance &amp; CapCut. Tác giả: sammgrowth.">
+  <meta name="author" content="Hậu Văn Vở">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://hauvanvo.com/skill-ai-ugc-kit.html">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="vi_VN">
+  <meta property="og:site_name" content="Hậu Văn Vở">
+  <meta property="og:title" content="AI UGC Kit Playbook — Làm video nhân vật AI giữ nguyên khuôn mặt">
+  <meta property="og:description" content="8 chương, 27 bước và 18 prompt mẫu từ sammgrowth giúp tạo nhân vật AI nói chuyện tự nhiên và đồng bộ khuôn mặt qua nhiều cảnh.">
+  <meta property="og:url" content="https://hauvanvo.com/skill-ai-ugc-kit.html">
+  <meta property="og:image" content="https://hauvanvo.com/assets/sam-ugc-kit/sam-character-sheet.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AI UGC Kit Playbook — Làm video nhân vật AI giữ nguyên khuôn mặt">
+  <meta name="twitter:description" content="8 chương / 27 bước / 18 prompt làm video AI UGC từ sammgrowth kèm link tải PDF Playbook.">
+  <meta name="twitter:image" content="https://hauvanvo.com/assets/sam-ugc-kit/sam-character-sheet.webp">
+  <link rel="icon" type="image/webp" href="assets/macsweep-icon.webp">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "AI UGC Kit Playbook — Làm video nhân vật AI giữ nguyên khuôn mặt",
+        "description": "Tổng hợp hướng dẫn 8 chương, 27 bước và 18 prompt từ sammgrowth để làm video AI creator bằng Google Flow, Seedance và CapCut.",
+        "image": [
+          "https://hauvanvo.com/assets/sam-ugc-kit/sam-character-sheet.webp",
+          "https://hauvanvo.com/assets/sam-ugc-kit/ugc-1.webp"
+        ],
+        "datePublished": "2026-12-14",
+        "dateModified": "2026-12-14",
+        "inLanguage": "vi-VN",
+        "author": {
+          "@type": "Person",
+          "name": "Hậu Văn Vở",
+          "url": "https://hauvanvo.com/"
+        },
+        "contributor": {
+          "@type": "Person",
+          "name": "sammgrowth",
+          "url": "https://sam-ugc-kit.pages.dev/"
+        },
+        "mainEntityOfPage": "https://hauvanvo.com/skill-ai-ugc-kit.html"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Trang chủ", "item": "https://hauvanvo.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Skill", "item": "https://hauvanvo.com/skills.html" },
+          { "@type": "ListItem", "position": 3, "name": "AI UGC Kit Playbook", "item": "https://hauvanvo.com/skill-ai-ugc-kit.html" }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      color-scheme: light dark;
+
+      --bg-light: #ffffff;
+      --bg-dark: #09090b;
+      --surface-light: #fafafa;
+      --surface-dark: #111114;
+      --surface-elevated-light: #ffffff;
+      --surface-elevated-dark: #18181b;
+      --text-light: #09090b;
+      --text-dark: #fafafa;
+      --muted-light: #52525b;
+      --muted-dark: #a1a1aa;
+      --subtle-light: #71717a;
+      --subtle-dark: #71717a;
+      --border-light: rgba(9, 9, 11, 0.08);
+      --border-dark: rgba(250, 250, 250, 0.09);
+      --border-strong-light: rgba(9, 9, 11, 0.16);
+      --border-strong-dark: rgba(250, 250, 250, 0.18);
+      --accent-light: #0066ff;
+      --accent-dark: #3b82f6;
+      --header-bg-light: rgba(255, 255, 255, 0.84);
+      --header-bg-dark: rgba(9, 9, 11, 0.84);
+
+      --bg: var(--bg-light);
+      --surface: var(--surface-light);
+      --surface-elevated: var(--surface-elevated-light);
+      --text: var(--text-light);
+      --muted: var(--muted-light);
+      --subtle: var(--subtle-light);
+      --border: var(--border-light);
+      --border-strong: var(--border-strong-light);
+      --accent: var(--accent-light);
+      --header-bg: var(--header-bg-light);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: var(--bg-dark);
+        --surface: var(--surface-dark);
+        --surface-elevated: var(--surface-elevated-dark);
+        --text: var(--text-dark);
+        --muted: var(--muted-dark);
+        --subtle: var(--subtle-dark);
+        --border: var(--border-dark);
+        --border-strong: var(--border-strong-dark);
+        --accent: var(--accent-dark);
+        --header-bg: var(--header-bg-dark);
+      }
+    }
+
+    @supports (color: light-dark(white, black)) {
+      :root {
+        --bg: light-dark(var(--bg-light), var(--bg-dark));
+        --surface: light-dark(var(--surface-light), var(--surface-dark));
+        --surface-elevated: light-dark(var(--surface-elevated-light), var(--surface-elevated-dark));
+        --text: light-dark(var(--text-light), var(--text-dark));
+        --muted: light-dark(var(--muted-light), var(--muted-dark));
+        --subtle: light-dark(var(--subtle-light), var(--subtle-dark));
+        --border: light-dark(var(--border-light), var(--border-dark));
+        --border-strong: light-dark(var(--border-strong-light), var(--border-strong-dark));
+        --accent: light-dark(var(--accent-light), var(--accent-dark));
+        --header-bg: light-dark(var(--header-bg-light), var(--header-bg-dark));
+      }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      accent-color: var(--accent);
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", system-ui, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 6px;
+    }
+
+    .container {
+      width: min(920px, 90vw);
+      margin-inline: auto;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--header-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      font-weight: 650;
+      font-size: 0.96rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid var(--border);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-size: 0.875rem;
+      color: var(--muted);
+      transition: color 0.15s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a[aria-current="page"] {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .menu-toggle {
+      display: none;
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text);
+      place-items: center;
+      cursor: pointer;
+    }
+
+    .mobile-menu {
+      display: none;
+      border-top: 1px solid var(--border);
+      padding: 10px 5vw 16px;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .mobile-menu.open { display: flex; }
+
+    .mobile-menu a {
+      padding: 11px 12px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .mobile-menu a:hover { background: var(--surface); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 550;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      white-space: nowrap;
+      font-family: inherit;
+      transition: background-color 0.16s ease, border-color 0.16s ease, opacity 0.16s ease, transform 0.16s ease;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .btn:hover { transform: translateY(-1px); }
+    }
+
+    .btn-primary {
+      background: var(--text);
+      color: var(--bg);
+    }
+
+    .btn-primary:hover { opacity: 0.88; }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface);
+      border-color: var(--text);
+    }
+
+    /* Article Header */
+    .article-hero {
+      padding: 56px 0 36px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      text-decoration: none;
+      margin-bottom: 22px;
+    }
+
+    .back-link:hover { color: var(--text); }
+
+    .meta-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .pill {
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+    }
+
+    .pill.accent {
+      color: var(--accent);
+      border-color: rgba(59, 130, 246, 0.35);
+      background: rgba(59, 130, 246, 0.08);
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(1.9rem, 4vw, 2.75rem);
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: -0.032em;
+    }
+
+    .byline {
+      font-size: 0.84rem;
+      color: var(--subtle);
+      margin: 0 0 18px;
+    }
+
+    .byline strong { color: var(--text); }
+
+    .lead {
+      margin: 0 0 24px;
+      font-size: 1.04rem;
+      color: var(--muted);
+      max-width: 720px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    /* Stats Strip */
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      margin: 32px 0;
+    }
+
+    .stat-cell {
+      background: var(--surface);
+      padding: 16px 18px;
+    }
+
+    .stat-cell span {
+      display: block;
+      font-size: 0.76rem;
+      color: var(--subtle);
+      margin-bottom: 4px;
+    }
+
+    .stat-cell strong {
+      font-size: 1.08rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Showcase Grid */
+    .ugc-showcase {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin: 22px 0 28px;
+    }
+
+    .ugc-shot {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--surface);
+    }
+
+    .ugc-shot img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 9 / 14;
+      object-fit: cover;
+    }
+
+    .ugc-shot span {
+      display: block;
+      padding: 8px 10px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+    }
+
+    /* Article Content */
+    .article-body {
+      padding: 20px 0 72px;
+    }
+
+    .article-body h2 {
+      margin: 48px 0 14px;
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+
+    .article-body h2:first-child {
+      margin-top: 16px;
+      padding-top: 0;
+      border-top: none;
+    }
+
+    .article-body h3 {
+      margin: 28px 0 10px;
+      font-size: 1.08rem;
+      font-weight: 640;
+    }
+
+    .article-body p, .article-body li {
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .article-body strong { color: var(--text); }
+
+    .article-body ul, .article-body ol {
+      padding-left: 20px;
+      margin: 10px 0 18px;
+    }
+
+    .article-body li { margin-bottom: 6px; }
+
+    /* Table */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin: 18px 0 24px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      text-align: left;
+    }
+
+    th, td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: var(--surface);
+      font-weight: 600;
+      font-size: 0.8rem;
+      color: var(--subtle);
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    /* Code blocks */
+    .code-block {
+      position: relative;
+      margin: 14px 0 22px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface);
+      overflow: hidden;
+    }
+
+    .code-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 14px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.76rem;
+      color: var(--subtle);
+    }
+
+    .copy-mini {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.74rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .copy-mini:hover {
+      color: var(--text);
+      border-color: var(--text);
+    }
+
+    pre {
+      margin: 0;
+      padding: 14px 16px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.82rem;
+      line-height: 1.55;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: var(--text);
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.86em;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 1px 6px;
+      border-radius: 5px;
+    }
+
+    pre code {
+      background: none;
+      border: none;
+      padding: 0;
+    }
+
+    figure {
+      margin: 22px 0 28px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--surface);
+    }
+
+    figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    figcaption {
+      padding: 10px 14px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+    }
+
+    /* Download Box */
+    .dl-box {
+      margin-top: 40px;
+      padding: 26px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .dl-box h3 {
+      margin: 0 0 6px;
+      font-size: 1.15rem;
+    }
+
+    .dl-box p {
+      margin: 0;
+      font-size: 0.9rem;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 30px 0 42px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      font-size: 0.84rem;
+      color: var(--subtle);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px 18px;
+    }
+
+    footer a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      color: var(--text);
+      text-decoration: underline;
+    }
+
+    @media (max-width: 760px) {
+      .stats-strip { grid-template-columns: repeat(2, 1fr); }
+      .ugc-showcase { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 680px) {
+      .nav-links,
+      .nav-cta { display: none; }
+      .menu-toggle { display: grid; }
+      .article-hero { padding: 36px 0 28px; }
+      .hero-actions .btn,
+      .dl-box .btn { width: 100%; }
+      .btn { min-height: 42px; }
+      .dl-box { padding: 20px; }
+      footer { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="index.html" class="brand">
+        <img src="assets/hauvanvo-avatar.webp" alt="Hậu Văn Vở" class="brand-avatar">
+        <span>Hậu Văn Vở</span>
+      </a>
+      <nav class="nav-links" aria-label="Điều hướng chính">
+        <a href="index.html#about">Giới thiệu</a>
+        <a href="index.html#tools">Công cụ</a>
+        <a href="index.html#videos">Video</a>
+        <a href="skills.html" aria-current="page">Skill</a>
+      </nav>
+      <div class="nav-right">
+        <a href="https://drive.google.com/file/d/1nQIDT4qT--D_MP4V37PiG20MDjneDlLy/view?usp=sharing" target="_blank" rel="noopener" class="btn btn-primary nav-cta">
+          Tải PDF Playbook
+        </a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Mở menu" aria-expanded="false" aria-controls="mobileMenu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/></svg>
+        </button>
+      </div>
+    </div>
+    <nav class="mobile-menu" id="mobileMenu" aria-label="Menu di động">
+      <a href="index.html#about">Giới thiệu</a>
+      <a href="index.html#tools">Công cụ</a>
+      <a href="index.html#videos">Video</a>
+      <a href="skills.html">Skill</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="article-hero">
+      <a href="skills.html" class="back-link">← Quay lại danh sách Skill</a>
+
+      <div class="meta-pills">
+        <span class="pill accent">AI UGC Playbook</span>
+        <span class="pill">Google Flow · Seedance · CapCut</span>
+        <span class="pill">8 Chương · 27 Bước · 18 Prompts</span>
+      </div>
+
+      <h1>AI UGC Kit Playbook — Làm video nhân vật AI giữ nguyên khuôn mặt</h1>
+      <p class="byline">
+        Tổng hợp bởi <strong>Hậu Văn Vở</strong> · Tác giả gốc: <strong>sammgrowth</strong> (<a href="https://sam-ugc-kit.pages.dev/" target="_blank" rel="noopener">sam-ugc-kit.pages.dev</a>) · Cập nhật <time datetime="2026-12-14">14/12/2026</time>
+      </p>
+      <p class="lead">
+        Bộ hướng dẫn từng bước giúp bạn tạo một nhân vật AI nhìn tự nhiên như quay bằng điện thoại thật, giữ nguyên khuôn mặt và giọng nói xuyên suốt nhiều cảnh rồi ghép hoàn chỉnh trong CapCut.
+      </p>
+
+      <div class="hero-actions">
+        <a href="https://drive.google.com/file/d/1nQIDT4qT--D_MP4V37PiG20MDjneDlLy/view?usp=sharing" target="_blank" rel="noopener" class="btn btn-primary">
+          ⬇ Tải PDF Playbook đầy đủ (Google Drive)
+        </a>
+        <a href="https://sam-ugc-kit.pages.dev/" target="_blank" rel="noopener" class="btn btn-secondary">
+          Xem trang gốc của Sam ↗
+        </a>
+      </div>
+
+      <div class="stats-strip">
+        <div class="stat-cell">
+          <span>Cấu trúc tài liệu</span>
+          <strong>8 Chương · 27 Bước</strong>
+        </div>
+        <div class="stat-cell">
+          <span>Số Prompt mẫu</span>
+          <strong>18 Prompts copy ngay</strong>
+        </div>
+        <div class="stat-cell">
+          <span>Công cụ tạo ảnh/video</span>
+          <strong>Google Flow · Seedance</strong>
+        </div>
+        <div class="stat-cell">
+          <span>Dựng &amp; xuất video</span>
+          <strong>CapCut (1080×1920)</strong>
+        </div>
+      </div>
+    </div>
+
+    <article class="article-body">
+      <h2>1. Video AI UGC trông như thế nào?</h2>
+      <p>
+        Mục tiêu của Playbook là tạo video dọc 9:16 giống người thật tự quay: mở đầu bằng 1 câu hỏi ngắn (<em>Clip 1: Question</em>), chèn bảng góc chụp nhân vật hoặc cảnh cầm sản phẩm (<em>Overlay</em>), rồi quay lại nhân vật trả lời với cùng khuôn mặt, ánh sáng và giọng nói (<em>Clip 2: Answer</em>).
+      </p>
+
+      <div class="ugc-showcase">
+        <div class="ugc-shot">
+          <img src="assets/sam-ugc-kit/ugc-1.webp" alt="Cảnh nhân vật AI ngồi trên xe nói chuyện" loading="lazy">
+          <span>Selfie trên xe</span>
+        </div>
+        <div class="ugc-shot">
+          <img src="assets/sam-ugc-kit/ugc-2.webp" alt="Cảnh nhân vật AI cầm sản phẩm minh họa" loading="lazy">
+          <span>Cầm sản phẩm</span>
+        </div>
+        <div class="ugc-shot">
+          <img src="assets/sam-ugc-kit/ugc-3.webp" alt="Cảnh nhân vật AI quay ngoài trời với tai nghe dây" loading="lazy">
+          <span>Quay ngoài trời</span>
+        </div>
+        <div class="ugc-shot">
+          <img src="assets/sam-ugc-kit/ugc-4.webp" alt="Cảnh nhân vật AI quay trong phòng" loading="lazy">
+          <span>Trong phòng</span>
+        </div>
+      </div>
+
+      <h2>2. Tạo nhân vật &amp; Bảng 6 góc giữ nguyên khuôn mặt</h2>
+      <p>
+        Bí quyết để AI không bị biến dạng mặt qua từng cảnh là tạo 1 ảnh chân dung gốc (<code>Creator</code>) bằng Nano Banana trong Google Flow (hoặc Higgsfield Soul 2.0 ở mức 2K, tắt Enhance Prompt), sau đó tạo <strong>Character Sheet 6 góc</strong> (<code>Sheet</code>): 3 góc toàn thân + 3 góc cận mặt.
+      </p>
+
+      <div class="code-block">
+        <div class="code-head">
+          <span>Prompt 1 — Tạo ảnh chân dung gốc (9:16)</span>
+          <button class="copy-mini" data-copy="Vertical 9:16 photo of a fictional woman in her mid-twenties. Long dark hair parted in the middle, dark brows, black asymmetric top. Frame her from the chest up, looking into a wide lens at eye level. Soft daylight from a window on the left of the picture. Plain light wall, a few flyaway hairs, visible skin texture. Relaxed mouth, hands out of view. No text or beauty filter.">Copy</button>
+        </div>
+        <pre><code>Vertical 9:16 photo of a fictional woman in her mid-twenties. Long dark hair parted in the middle, dark brows, black asymmetric top. Frame her from the chest up, looking into a wide lens at eye level. Soft daylight from a window on the left of the picture. Plain light wall, a few flyaway hairs, visible skin texture. Relaxed mouth, hands out of view. No text or beauty filter.</code></pre>
+      </div>
+
+      <figure>
+        <img src="assets/sam-ugc-kit/sam-character-sheet.webp" alt="Bảng Character Sheet 6 góc nhìn của nhân vật AI" loading="lazy">
+        <figcaption><code>Sheet</code> — Bảng 6 góc nhìn (tỉ lệ 4:3) giúp kiểm tra độ đồng nhất khuôn mặt, kiểu tóc và trang phục trước khi dựng video.</figcaption>
+      </figure>
+
+      <div class="code-block">
+        <div class="code-head">
+          <span>Prompt 2 — Tạo bảng 6 góc nhìn từ ảnh Creator (4:3)</span>
+          <button class="copy-mini" data-copy="Use the adult in my portrait for all six views. Make a 4:3 image with three columns and two rows on a pale background. Top row: full body from the front, side and back. Bottom row: face from the front, left profile and halfway turned to the right. Keep her hair, black top and dark jeans consistent. Even light, no labels or borders.">Copy</button>
+        </div>
+        <pre><code>Use the adult in my portrait for all six views. Make a 4:3 image with three columns and two rows on a pale background. Top row: full body from the front, side and back. Bottom row: face from the front, left profile and halfway turned to the right. Keep her hair, black top and dark jeans consistent. Even light, no labels or borders.</code></pre>
+      </div>
+
+      <h2>3. Tạo 2 cảnh nói chuyện khớp giọng &amp; bối cảnh</h2>
+      <p>
+        Từ <code>Creator</code>, bạn tạo 2 ảnh mở đầu cùng 1 căn phòng và ánh sáng (<code>Start 1</code> nhìn thẳng ống kính, <code>Start 2</code> hơi nghiêng đầu sang trái). Khi chuyển sang tạo Video trong Google Flow (Omni Flash, bật Speech):
+      </p>
+      <ul>
+        <li><strong>Clip 1 (Question):</strong> Dùng <code>Start 1</code> làm ảnh đầu, nhân vật hỏi câu mở đầu tự nhiên như nói với bạn bè. Lưu thành <code>Question</code>.</li>
+        <li><strong>Clip 2 (Answer):</strong> Đính kèm <code>Question</code> làm video tham chiếu giọng nói + dùng <code>Start 2</code> làm ảnh đầu để câu trả lời có cùng chất giọng, tốc độ và căn phòng.</li>
+        <li><strong>Nếu giới thiệu sản phẩm:</strong> Dùng Seedance 2.5 chế độ Reference với <code>@image1</code> (nhân vật), <code>@image2</code> (ảnh sản phẩm) và <code>@video1</code> (clip động tác đưa tay tắt tiếng).</li>
+      </ul>
+
+      <div class="code-block">
+        <div class="code-head">
+          <span>Prompt 3 — Tạo Clip 1 (Câu hỏi mở đầu kèm giọng nói)</span>
+          <button class="copy-mini" data-copy='Start with the attached image. She looks into the lens and asks, "How do you keep the same face in every AI video?" Say it once, like a question to a friend. Lift one eyebrow slightly, then pause. One continuous vertical shot. Warm, relaxed voice at a conversational pace. Quiet room, no music or captions.'>Copy</button>
+        </div>
+        <pre><code>Start with the attached image. She looks into the lens and asks, "How do you keep the same face in every AI video?" Say it once, like a question to a friend. Lift one eyebrow slightly, then pause. One continuous vertical shot. Warm, relaxed voice at a conversational pace. Quiet room, no music or captions.</code></pre>
+      </div>
+
+      <h2>4. Cắt ghép &amp; Chỉnh màu nhanh trong CapCut</h2>
+      <p>
+        Đưa <code>Question</code>, <code>Answer</code> và <code>Sheet</code> vào dự án 9:16 trong CapCut. Ghép 2 clip nói sát nhau (chừa khoảng nghỉ vừa đủ để không mất âm cuối), đặt <code>Sheet</code> làm lớp phủ ở đoạn 4–7 giây, bật phụ đề và xuất 1080×1920. Nếu ảnh hơi rực màu, Sam gợi ý thông số chỉnh nhẹ trên CapCut:
+      </p>
+      <ul>
+        <li><strong>Temperature:</strong> <code>-3</code> · <strong>Tint:</strong> <code>+2</code> · <strong>Saturation:</strong> <code>-6</code> (giúp da trông thật hơn, bớt cảm giác ảnh AI).</li>
+        <li>Nếu nhịp nói hơi chậm, thử tăng tốc độ lên <code>1.15×</code> rồi nghe lại bằng tai trước khi xuất file.</li>
+      </ul>
+
+      <h2>5. Xử lý nhanh các lỗi thường gặp (Quick Fixes)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Lỗi gặp phải</th>
+              <th>Cách khắc phục nhanh</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Khuôn mặt bị đổi khác ở cảnh sau</td>
+              <td>Dùng lại ảnh chân dung gốc, chỉ đổi tư thế hoặc phông nền trong trình sửa ảnh.</td>
+            </tr>
+            <tr>
+              <td>Da bị láng mịn quá mức (giả)</td>
+              <td>Tắt Enhance Prompt; mô tả ánh sáng tự nhiên và bỏ các từ như <em>"flawless"</em>, <em>"cinematic"</em>.</td>
+            </tr>
+            <tr>
+              <td>Tự dưng xuất hiện thêm điện thoại trong khung hình</td>
+              <td>Chỉ mô tả tiêu cự ống kính và góc máy, không nhắc tên thiết bị (phone/iPhone).</td>
+            </tr>
+            <tr>
+              <td>Hai đoạn cắt có giọng nói khác nhau</td>
+              <td>Tắt tiếng clip động tác, lấy Clip 1 đã duyệt làm mẫu giọng cho các clip sau.</td>
+            </tr>
+            <tr>
+              <td>Chữ bị nói vội hoặc nuốt chữ</td>
+              <td>Tách câu dài thành 2 clip ngắn để mỗi clip có đủ khoảng thở ở cuối câu.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>6. Nguồn &amp; Tác giả</h2>
+      <ul>
+        <li><strong>Tác giả gốc:</strong> <strong>sammgrowth</strong> — Trang gốc: <a href="https://sam-ugc-kit.pages.dev/" target="_blank" rel="noopener">sam-ugc-kit.pages.dev</a>.</li>
+        <li><strong>Tổng hợp, tóm tắt tiếng Việt &amp; chia sẻ:</strong> <strong>Hậu Văn Vở</strong> (<a href="https://hauvanvo.com/" target="_blank" rel="noopener">hauvanvo.com</a>).</li>
+      </ul>
+
+      <div class="dl-box">
+        <div>
+          <h3>Tải trọn bộ AI UGC Kit Playbook (PDF 16 trang)</h3>
+          <p>Gồm đầy đủ 8 chương, 27 bước chi tiết và toàn bộ 18 prompt mẫu từ sammgrowth.</p>
+        </div>
+        <a href="https://drive.google.com/file/d/1nQIDT4qT--D_MP4V37PiG20MDjneDlLy/view?usp=sharing" target="_blank" rel="noopener" class="btn btn-primary">
+          ⬇ Tải PDF từ Google Drive ↗
+        </a>
+      </div>
+    </article>
+  </main>
+
+  <footer class="container">
+    <span>© 2026 Hậu Văn Vở · hauvanvo.com</span>
+    <div class="footer-links">
+      <a href="index.html">Trang chủ</a>
+      <a href="skills.html">Skill</a>
+      <a href="https://www.youtube.com/@hauvanvo34" target="_blank" rel="noopener">YouTube</a>
+      <a href="https://www.tiktok.com/@hauvanvo.ai" target="_blank" rel="noopener">TikTok</a>
+      <a href="https://www.facebook.com/hauvanvoxai" target="_blank" rel="noopener">Facebook</a>
+    </div>
+  </footer>
+
+  <script>
+    document.querySelectorAll('.copy-mini').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        navigator.clipboard.writeText(btn.dataset.copy).then(() => {
+          const prev = btn.textContent;
+          btn.textContent = '✓ Đã copy';
+          setTimeout(() => { btn.textContent = prev; }, 1600);
+        });
+      });
+    });
+
+    const menuToggle = document.getElementById('menuToggle');
+    const mobileMenu = document.getElementById('mobileMenu');
+    if (menuToggle && mobileMenu) {
+      menuToggle.addEventListener('click', () => {
+        const isOpen = mobileMenu.classList.toggle('open');
+        menuToggle.setAttribute('aria-expanded', String(isOpen));
+      });
+    }
+  </script>
+</body>
+</html>
