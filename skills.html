@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>Skill sử dụng AI — Hậu Văn Vở</title>
+  <meta name="description" content="Tổng hợp các Skill, Prompt và Workflow sử dụng AI thực chiến của Hậu Văn Vở cho lập trình, sáng tạo nội dung, dựng video và tự động hóa.">
+  <link rel="icon" type="image/png" href="assets/macsweep-icon.png">
+  <style>
+    :root {
+      color-scheme: light dark;
+
+      --bg-light: #ffffff;
+      --bg-dark: #09090b;
+      --surface-light: #fafafa;
+      --surface-dark: #111114;
+      --surface-elevated-light: #ffffff;
+      --surface-elevated-dark: #18181b;
+      --text-light: #09090b;
+      --text-dark: #fafafa;
+      --muted-light: #52525b;
+      --muted-dark: #a1a1aa;
+      --subtle-light: #71717a;
+      --subtle-dark: #71717a;
+      --border-light: rgba(9, 9, 11, 0.08);
+      --border-dark: rgba(250, 250, 250, 0.09);
+      --border-strong-light: rgba(9, 9, 11, 0.16);
+      --border-strong-dark: rgba(250, 250, 250, 0.18);
+      --accent-light: #0066ff;
+      --accent-dark: #3b82f6;
+      --header-bg-light: rgba(255, 255, 255, 0.82);
+      --header-bg-dark: rgba(9, 9, 11, 0.82);
+
+      --bg: var(--bg-light);
+      --surface: var(--surface-light);
+      --surface-elevated: var(--surface-elevated-light);
+      --text: var(--text-light);
+      --muted: var(--muted-light);
+      --subtle: var(--subtle-light);
+      --border: var(--border-light);
+      --border-strong: var(--border-strong-light);
+      --accent: var(--accent-light);
+      --header-bg: var(--header-bg-light);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: var(--bg-dark);
+        --surface: var(--surface-dark);
+        --surface-elevated: var(--surface-elevated-dark);
+        --text: var(--text-dark);
+        --muted: var(--muted-dark);
+        --subtle: var(--subtle-dark);
+        --border: var(--border-dark);
+        --border-strong: var(--border-strong-dark);
+        --accent: var(--accent-dark);
+        --header-bg: var(--header-bg-dark);
+      }
+    }
+
+    @supports (color: light-dark(white, black)) {
+      :root {
+        --bg: light-dark(var(--bg-light), var(--bg-dark));
+        --surface: light-dark(var(--surface-light), var(--surface-dark));
+        --surface-elevated: light-dark(var(--surface-elevated-light), var(--surface-elevated-dark));
+        --text: light-dark(var(--text-light), var(--text-dark));
+        --muted: light-dark(var(--muted-light), var(--muted-dark));
+        --subtle: light-dark(var(--subtle-light), var(--subtle-dark));
+        --border: light-dark(var(--border-light), var(--border-dark));
+        --border-strong: light-dark(var(--border-strong-light), var(--border-strong-dark));
+        --accent: light-dark(var(--accent-light), var(--accent-dark));
+        --header-bg: light-dark(var(--header-bg-light), var(--header-bg-dark));
+      }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      accent-color: var(--accent);
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", system-ui, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    a { color: inherit; }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 6px;
+    }
+
+    .container {
+      width: min(1020px, 90vw);
+      margin-inline: auto;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--header-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      font-weight: 650;
+      font-size: 0.96rem;
+      letter-spacing: -0.02em;
+    }
+
+    .avatar-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #0066ff, #00c6b8);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-size: 0.875rem;
+      color: var(--muted);
+      transition: color 0.15s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a[aria-current="page"] {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 8px 15px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 550;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      white-space: nowrap;
+      font-family: inherit;
+      transition: background-color 0.16s ease, border-color 0.16s ease, opacity 0.16s ease, transform 0.16s ease;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .btn:hover { transform: translateY(-1px); }
+    }
+
+    .btn-primary {
+      background: var(--text);
+      color: var(--bg);
+    }
+
+    .btn-primary:hover { opacity: 0.88; }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface);
+      border-color: var(--text);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 68px 0 40px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .eyebrow-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    h1 {
+      margin: 0 0 14px;
+      max-width: 720px;
+      font-size: clamp(2rem, 4.2vw, 3rem);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.035em;
+    }
+
+    .hero-sub {
+      margin: 0;
+      max-width: 600px;
+      font-size: 1.02rem;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    /* Controls */
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      padding: 20px 0 28px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .filter-pill {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 500;
+      padding: 6px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .filter-pill[aria-pressed="true"] {
+      background: var(--text);
+      color: var(--bg);
+      border-color: var(--text);
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      width: min(280px, 100%);
+    }
+
+    .search-box input {
+      border: none;
+      background: transparent;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.85rem;
+      width: 100%;
+      outline: none;
+    }
+
+    /* Skills Grid */
+    .skills-section {
+      padding: 36px 0 72px;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .skill-card {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      transition: border-color 0.16s ease, transform 0.16s ease;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .skill-card:hover {
+        transform: translateY(-2px);
+        border-color: var(--border-strong);
+      }
+    }
+
+    .skill-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .skill-cat {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    .skill-tool {
+      font-size: 0.74rem;
+      color: var(--subtle);
+      font-weight: 500;
+    }
+
+    .skill-card h2 {
+      margin: 0 0 8px;
+      font-size: 1.02rem;
+      font-weight: 640;
+      letter-spacing: -0.015em;
+      line-height: 1.35;
+    }
+
+    .skill-card p {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .skill-actions {
+      display: flex;
+      gap: 8px;
+      padding-top: 6px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 56px 20px;
+      color: var(--muted);
+      border: 1px dashed var(--border-strong);
+      border-radius: 14px;
+    }
+
+    /* Native Dialog Modal */
+    dialog {
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      background: var(--surface-elevated);
+      color: var(--text);
+      width: min(640px, 92vw);
+      padding: 0;
+      box-shadow: 0 32px 80px -20px rgba(0, 0, 0, 0.45);
+    }
+
+    dialog::backdrop {
+      background: rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(4px);
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 20px 22px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-head h3 {
+      margin: 6px 0 0;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+    }
+
+    .close-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .close-btn:hover {
+      color: var(--text);
+      border-color: var(--text);
+    }
+
+    .modal-body {
+      padding: 18px 22px;
+    }
+
+    .modal-desc {
+      margin: 0 0 14px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .prompt-box {
+      margin: 0;
+      padding: 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.82rem;
+      line-height: 1.6;
+      white-space: pre-wrap;
+      word-break: break-word;
+      max-height: 320px;
+      overflow-y: auto;
+    }
+
+    .modal-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 22px 20px;
+      gap: 12px;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 0 44px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      font-size: 0.84rem;
+      color: var(--subtle);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    footer a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      color: var(--text);
+      text-decoration: underline;
+    }
+
+    @media (max-width: 860px) {
+      .skills-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 600px) {
+      .nav-links { display: none; }
+      .skills-grid { grid-template-columns: 1fr; }
+      .search-box { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="index.html" class="brand">
+        <span class="avatar-dot" aria-hidden="true">H</span>
+        <span>Hậu Văn Vở</span>
+      </a>
+      <nav class="nav-links" aria-label="Điều hướng chính">
+        <a href="index.html#about">Giới thiệu</a>
+        <a href="index.html#tools">Công cụ</a>
+        <a href="index.html#videos">Video chia sẻ</a>
+        <a href="skills.html" aria-current="page">Skill</a>
+      </nav>
+      <a href="index.html" class="btn btn-secondary">← Trang chủ</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero container">
+      <div class="eyebrow">
+        <span class="eyebrow-dot" aria-hidden="true"></span>
+        <span>hauvanvo.com · Thư viện AI Skill</span>
+      </div>
+      <h1>Bộ Skill sử dụng AI thực chiến.</h1>
+      <p class="hero-sub">
+        Tổng hợp các Skill, Prompt mẫu và quy trình làm việc với AI mà mình dùng hằng ngày để viết code, dựng video và nghiên cứu nhanh hơn — bạn có thể xem và copy dùng ngay.
+      </p>
+    </section>
+
+    <section class="container" aria-label="Bộ lọc Skill">
+      <div class="controls-bar">
+        <div class="filter-pills" role="group" aria-label="Lọc theo lĩnh vực">
+          <button class="filter-pill" aria-pressed="true" data-filter="all">Tất cả</button>
+          <button class="filter-pill" aria-pressed="false" data-filter="dev">Lập trình &amp; App</button>
+          <button class="filter-pill" aria-pressed="false" data-filter="video">Video &amp; Nội dung</button>
+          <button class="filter-pill" aria-pressed="false" data-filter="research">Nghiên cứu &amp; Tài liệu</button>
+          <button class="filter-pill" aria-pressed="false" data-filter="auto">Tự động hóa</button>
+        </div>
+
+        <label class="search-box" aria-label="Tìm kiếm skill">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="search" id="skillSearch" placeholder="Tìm skill hoặc công cụ...">
+        </label>
+      </div>
+    </section>
+
+    <section class="skills-section container">
+      <div class="skills-grid" id="skillsGrid"></div>
+    </section>
+  </main>
+
+  <dialog id="skillDialog" aria-labelledby="modalTitle">
+    <div class="modal-head">
+      <div>
+        <span class="skill-cat" id="modalCategory"></span>
+        <h3 id="modalTitle"></h3>
+      </div>
+      <button class="close-btn" id="closeModalBtn" aria-label="Đóng hộp thoại">✕</button>
+    </div>
+    <div class="modal-body">
+      <p class="modal-desc" id="modalDesc"></p>
+      <pre class="prompt-box" id="modalPrompt"></pre>
+    </div>
+    <div class="modal-foot">
+      <span class="skill-tool" id="modalTool"></span>
+      <button class="btn btn-primary" id="copyModalBtn">Copy Skill</button>
+    </div>
+  </dialog>
+
+  <footer class="container">
+    <span>© 2026 Hậu Văn Vở · hauvanvo.com</span>
+    <div class="footer-links">
+      <a href="index.html">Trang chủ</a>
+      <a href="skills.html">Skill</a>
+      <a href="https://www.youtube.com/@hauvanvo34" target="_blank" rel="noopener">YouTube</a>
+      <a href="https://www.tiktok.com/@hauvanvo.ai" target="_blank" rel="noopener">TikTok</a>
+      <a href="https://www.facebook.com/hauvanvoxai" target="_blank" rel="noopener">Facebook</a>
+    </div>
+  </footer>
+
+  <script>
+    // Dễ dàng thêm / sửa các AI Skill của bạn tại đây
+    const SKILLS = [
+      {
+        title: "Xây dựng App macOS Native (SwiftUI)",
+        category: "dev",
+        categoryLabel: "Lập trình & App",
+        tool: "Antigravity / Claude / GPT",
+        desc: "Skill định hướng AI viết ứng dụng macOS SwiftUI sạch sẽ, an toàn với dữ liệu người dùng và đóng gói được thành .pkg/.dmg.",
+        prompt: `Bạn là kỹ sư macOS SwiftUI senior. Khi thiết kế công cụ hệ thống:
+1. Luôn ưu tiên an toàn dữ liệu: quét xem trước (Dry-run) trước khi thực hiện thay đổi, dùng FileManager.trashItem thay cho xóa vĩnh viễn.
+2. Tách rõ Models, Services (chạy nền bằng Task.detached) và SwiftUI Views.
+3. Hỗ trợ Universal Binary (arm64 + x86_64) và giữ giao diện tối giản chuẩn macOS.`
+      },
+      {
+        title: "Phân tích & Tái tạo Phong cách Video Ngắn",
+        category: "video",
+        categoryLabel: "Video & Nội dung",
+        tool: "CapCut + Whisper + AI",
+        desc: "Tách nhịp cắt, kiểu chữ, vị trí Safe Zone 9:16 và cấu trúc hook 3 giây đầu từ video mẫu để dựng lại nhanh.",
+        prompt: `Hãy phân tích video tham chiếu theo cấu trúc:
+- Hook 3 giây đầu (hình ảnh, âm thanh, câu mở đầu).
+- Nhịp cắt (trung bình bao nhiêu giây/cảnh) & B-roll minh họa.
+- Typography & Safe Zone TikTok/Reels 9:16 (tránh vùng chữ bị che trên/dưới).
+- Đề xuất kịch bản dựng lại theo chủ đề Công nghệ & AI.`
+      },
+      {
+        title: "Viết Kịch bản Video Công nghệ 60 Giây",
+        category: "video",
+        categoryLabel: "Video & Nội dung",
+        tool: "ChatGPT / Claude",
+        desc: "Biến một công cụ hoặc mẹo AI mới thành kịch bản ngắn gọn, dễ hiểu cho người mới, có điểm nhấn giữ chân người xem.",
+        prompt: `Chuyển chủ đề công nghệ sau thành kịch bản video ngắn 45–60 giây:
+1. Mở đầu bằng 1 vấn đề ai cũng gặp (không chào hỏi dài dòng).
+2. Giải pháp bằng công cụ/AI cụ thể (tối đa 3 bước thao tác).
+3. Kết quả thực tế trước/sau & lời kêu gọi ngắn gọn.`
+      },
+      {
+        title: "Thiết kế Landing Page Tối giản (Minimalist)",
+        category: "dev",
+        categoryLabel: "Lập trình & App",
+        tool: "Antigravity / Modern Web",
+        desc: "Tạo trang web giới thiệu sản phẩm hoặc cá nhân theo phong cách tối giản, tự động Sáng/Tối và chuẩn truy cập.",
+        prompt: `Thiết kế trang web HTML/CSS/JS thuần theo phong cách minimalist:
+- Hỗ trợ color-scheme: light dark và light-dark() tự động theo hệ thống.
+- Dùng lưới đường viền mảnh 1px, khoảng thở rộng, icon SVG nét mảnh đồng bộ.
+- Tôn trọng prefers-reduced-motion và không phụ thuộc thư viện nặng.`
+      },
+      {
+        title: "Tóm tắt & Rút trích Hành động từ Tài liệu Dài",
+        category: "research",
+        categoryLabel: "Nghiên cứu & Tài liệu",
+        tool: "Perplexity / NotebookLM / Claude",
+        desc: "Đọc nhanh bài viết kỹ thuật, tài liệu API hoặc video dài để lấy đúng phần áp dụng được ngay.",
+        prompt: `Đọc nội dung sau và trình bày ngắn gọn theo 3 mục:
+1. Ý cốt lõi nhất (tối đa 3 gạch đầu dòng).
+2. Những điểm mới / khác biệt so với cách làm cũ.
+3. Các bước có thể thử nghiệm ngay trong 10 phút tới.`
+      },
+      {
+        title: "Review & Tối ưu Prompt trước khi Chạy Hàng loạt",
+        category: "auto",
+        categoryLabel: "Tự động hóa",
+        tool: "AI Agent / Workflow",
+        desc: "Kiểm tra prompt để loại bỏ chỗ mơ hồ, chuẩn hóa định dạng đầu ra JSON/Markdown trước khi đưa vào tự động hóa.",
+        prompt: `Hãy rà soát prompt dưới đây như một kỹ sư Prompt Engineering:
+- Chỉ ra các điểm mơ hồ có thể khiến AI trả lời sai định dạng.
+- Bổ sung điều kiện biên (edge cases) và ví dụ đầu ra mong muốn.
+- Viết lại phiên bản gọn hơn nhưng chính xác hơn.`
+      }
+    ];
+
+    const grid = document.getElementById('skillsGrid');
+    const searchInput = document.getElementById('skillSearch');
+    const filterButtons = document.querySelectorAll('.filter-pill');
+    const dialog = document.getElementById('skillDialog');
+    const modalCategory = document.getElementById('modalCategory');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalDesc = document.getElementById('modalDesc');
+    const modalPrompt = document.getElementById('modalPrompt');
+    const modalTool = document.getElementById('modalTool');
+    const copyModalBtn = document.getElementById('copyModalBtn');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+
+    let currentFilter = 'all';
+    let currentPromptText = '';
+
+    function copyText(text, btn) {
+      navigator.clipboard.writeText(text).then(() => {
+        const original = btn.textContent;
+        btn.textContent = '✓ Đã copy';
+        setTimeout(() => { btn.textContent = original; }, 1600);
+      });
+    }
+
+    function openSkillModal(skill) {
+      modalCategory.textContent = skill.categoryLabel;
+      modalTitle.textContent = skill.title;
+      modalDesc.textContent = skill.desc;
+      modalPrompt.textContent = skill.prompt;
+      modalTool.textContent = 'Công cụ: ' + skill.tool;
+      currentPromptText = skill.prompt;
+      copyModalBtn.textContent = 'Copy Skill';
+      dialog.showModal();
+    }
+
+    function renderSkills() {
+      const q = searchInput.value.trim().toLowerCase();
+      const filtered = SKILLS.filter((s) => {
+        const matchCat = currentFilter === 'all' || s.category === currentFilter;
+        const matchQuery = !q ||
+          s.title.toLowerCase().includes(q) ||
+          s.desc.toLowerCase().includes(q) ||
+          s.tool.toLowerCase().includes(q);
+        return matchCat && matchQuery;
+      });
+
+      grid.innerHTML = '';
+
+      if (filtered.length === 0) {
+        const empty = document.createElement('div');
+        empty.className = 'empty-state';
+        empty.style.gridColumn = '1 / -1';
+        empty.textContent = 'Không tìm thấy skill nào phù hợp với từ khóa của bạn.';
+        grid.appendChild(empty);
+        return;
+      }
+
+      filtered.forEach((skill) => {
+        const card = document.createElement('article');
+        card.className = 'skill-card';
+
+        const topWrap = document.createElement('div');
+
+        const top = document.createElement('div');
+        top.className = 'skill-top';
+
+        const cat = document.createElement('span');
+        cat.className = 'skill-cat';
+        cat.textContent = skill.categoryLabel;
+
+        const tool = document.createElement('span');
+        tool.className = 'skill-tool';
+        tool.textContent = skill.tool;
+
+        top.append(cat, tool);
+
+        const h2 = document.createElement('h2');
+        h2.textContent = skill.title;
+
+        const p = document.createElement('p');
+        p.textContent = skill.desc;
+
+        topWrap.append(top, h2, p);
+
+        const actions = document.createElement('div');
+        actions.className = 'skill-actions';
+
+        const viewBtn = document.createElement('button');
+        viewBtn.className = 'btn btn-primary';
+        viewBtn.textContent = 'Xem Skill';
+        viewBtn.addEventListener('click', () => openSkillModal(skill));
+
+        const copyBtn = document.createElement('button');
+        copyBtn.className = 'btn btn-secondary';
+        copyBtn.textContent = 'Copy';
+        copyBtn.addEventListener('click', () => copyText(skill.prompt, copyBtn));
+
+        actions.append(viewBtn, copyBtn);
+        card.append(topWrap, actions);
+        grid.appendChild(card);
+      });
+    }
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        currentFilter = btn.dataset.filter;
+        filterButtons.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+        renderSkills();
+      });
+    });
+
+    searchInput.addEventListener('input', renderSkills);
+    copyModalBtn.addEventListener('click', () => copyText(currentPromptText, copyModalBtn));
+    closeModalBtn.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', (e) => {
+      if (e.target === dialog) dialog.close();
+    });
+
+    renderSkills();
+  </script>
+</body>
+</html>
