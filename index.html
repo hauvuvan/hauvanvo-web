@@ -6,7 +6,69 @@
   <meta name="color-scheme" content="light dark">
   <title>Hậu Văn Vở — Chia sẻ Công nghệ, AI &amp; Công cụ</title>
   <meta name="description" content="Trang cá nhân của Hậu Văn Vở (hauvanvo.com) — Chia sẻ về Công nghệ &amp; AI thực chiến, video hướng dẫn trên YouTube/TikTok, thư viện AI Skill và công cụ miễn phí như MacSweep, PDFLabs.">
+  <meta name="author" content="Hậu Văn Vở">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://hauvanvo.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="vi_VN">
+  <meta property="og:site_name" content="Hậu Văn Vở">
+  <meta property="og:title" content="Hậu Văn Vở — Chia sẻ Công nghệ, AI &amp; Công cụ">
+  <meta property="og:description" content="Chia sẻ về Công nghệ &amp; AI thực chiến, video hướng dẫn trên YouTube/TikTok, thư viện AI Skill và các công cụ miễn phí như MacSweep, PDFLabs.">
+  <meta property="og:url" content="https://hauvanvo.com/">
+  <meta property="og:image" content="https://hauvanvo.com/assets/hauvanvo-portrait.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Hậu Văn Vở — Chia sẻ Công nghệ, AI &amp; Công cụ">
+  <meta name="twitter:description" content="Chia sẻ về Công nghệ &amp; AI thực chiến, video hướng dẫn, thư viện AI Skill và công cụ miễn phí như MacSweep, PDFLabs.">
+  <meta name="twitter:image" content="https://hauvanvo.com/assets/hauvanvo-portrait.webp">
   <link rel="icon" type="image/webp" href="assets/macsweep-icon.webp">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": "https://hauvanvo.com/#person",
+        "name": "Hậu Văn Vở",
+        "url": "https://hauvanvo.com/",
+        "image": "https://hauvanvo.com/assets/hauvanvo-portrait.webp",
+        "jobTitle": "Content Creator & AI/macOS Builder",
+        "knowsAbout": ["Artificial Intelligence", "macOS", "SwiftUI", "Video Production", "Automation"],
+        "sameAs": [
+          "https://www.youtube.com/@hauvanvo34",
+          "https://www.tiktok.com/@hauvanvo.ai",
+          "https://www.facebook.com/hauvanvoxai",
+          "https://github.com/hauvuvan"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://hauvanvo.com/#website",
+        "url": "https://hauvanvo.com/",
+        "name": "Hậu Văn Vở",
+        "inLanguage": "vi-VN",
+        "publisher": { "@id": "https://hauvanvo.com/#person" }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "MacSweep",
+        "operatingSystem": "macOS 14+",
+        "applicationCategory": "UtilitiesApplication",
+        "url": "https://hauvuvan.github.io/MacSweep-Download/",
+        "author": { "@id": "https://hauvanvo.com/#person" },
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "PDFLabs",
+        "operatingSystem": "macOS, Windows, Linux",
+        "applicationCategory": "ProductivityApplication",
+        "url": "https://hauvuvan.github.io/PDFLabs/",
+        "author": { "@id": "https://hauvanvo.com/#person" },
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      }
+    ]
+  }
+  </script>
   <style>
     :root {
       color-scheme: light dark;
@@ -430,6 +492,29 @@
       line-height: 1.55;
     }
 
+    .trust-strip {
+      margin-top: 18px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .trust-item {
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .trust-item strong {
+      display: block;
+      color: var(--text);
+      font-size: 0.84rem;
+      margin-bottom: 2px;
+    }
+
     /* Side-by-Side Shared Tools Grid */
     .tools-pair {
       display: grid;
@@ -794,6 +879,7 @@
       .hero { grid-template-columns: 1fr; gap: 28px; padding: 40px 0 48px; }
       .tools-pair { grid-template-columns: 1fr; }
       .pillars-grid,
+      .trust-strip,
       .stack-grid,
       .videos-grid { grid-template-columns: repeat(2, 1fr); }
     }
@@ -804,6 +890,7 @@
       .menu-toggle { display: grid; }
       section { padding: 48px 0; }
       .pillars-grid,
+      .trust-strip,
       .stack-grid,
       .videos-grid { grid-template-columns: 1fr; }
       .btn, .filter-pill { min-height: 42px; }
@@ -903,6 +990,25 @@
           <h3>Công cụ &amp; Skill miễn phí</h3>
           <p>Chia sẻ lại các phần mềm nhỏ gọn (MacSweep, PDFLabs) và bộ AI Skill mình tự dùng hằng ngày.</p>
         </article>
+      </div>
+
+      <div class="trust-strip" aria-label="Cam kết minh bạch và xác thực">
+        <div class="trust-item">
+          <strong>Chứng thực Apple</strong>
+          <span>MacSweep ký Developer ID &amp; Notarized bởi Apple.</span>
+        </div>
+        <div class="trust-item">
+          <strong>Ưu tiên Local 100%</strong>
+          <span>PDFLabs &amp; MacSweep xử lý trên máy, không thu thập dữ liệu.</span>
+        </div>
+        <div class="trust-item">
+          <strong>Kiểm chứng thực tế</strong>
+          <span>Mọi AI Skill đều có file mẫu, bảng chi phí và hướng dẫn rõ ràng.</span>
+        </div>
+        <div class="trust-item">
+          <strong>Ghi rõ nguồn gốc</strong>
+          <span>Tôn trọng tác giả gốc &amp; chia sẻ minh bạch trên GitHub.</span>
+        </div>
       </div>
     </section>
 
