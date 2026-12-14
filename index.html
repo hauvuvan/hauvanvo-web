@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light dark">
   <title>Hậu Văn Vở — Chia sẻ Công nghệ, AI &amp; Công cụ</title>
-  <meta name="description" content="Trang cá nhân của Hậu Văn Vở (hauvanvo.com) — Chia sẻ về Công nghệ &amp; AI thực chiến, các video hướng dẫn và những công cụ hữu ích như MacSweep.">
+  <meta name="description" content="Trang cá nhân của Hậu Văn Vở (hauvanvo.com) — Chia sẻ về Công nghệ &amp; AI thực chiến, video hướng dẫn trên YouTube/TikTok, thư viện AI Skill và công cụ miễn phí như MacSweep, PDFLabs.">
   <link rel="icon" type="image/webp" href="assets/macsweep-icon.webp">
   <style>
     :root {
@@ -29,8 +29,8 @@
       --border-strong-dark: rgba(250, 250, 250, 0.18);
       --accent-light: #0066ff;
       --accent-dark: #3b82f6;
-      --header-bg-light: rgba(255, 255, 255, 0.82);
-      --header-bg-dark: rgba(9, 9, 11, 0.82);
+      --header-bg-light: rgba(255, 255, 255, 0.84);
+      --header-bg-dark: rgba(9, 9, 11, 0.84);
 
       --bg: var(--bg-light);
       --surface: var(--surface-light);
@@ -101,7 +101,7 @@
     }
 
     .container {
-      width: min(1020px, 90vw);
+      width: min(1040px, 90vw);
       margin-inline: auto;
     }
 
@@ -142,26 +142,10 @@
       border: 1px solid var(--border);
     }
 
-    .about-photo {
-      margin: 0 0 18px;
-      border-radius: 14px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      background: var(--surface);
-    }
-
-    .about-photo img {
-      display: block;
-      width: 100%;
-      height: auto;
-      aspect-ratio: 4 / 3;
-      object-fit: cover;
-    }
-
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 26px;
+      gap: 28px;
     }
 
     .nav-links a {
@@ -199,9 +183,7 @@
       gap: 4px;
     }
 
-    .mobile-menu.open {
-      display: flex;
-    }
+    .mobile-menu.open { display: flex; }
 
     .mobile-menu a {
       padding: 11px 12px;
@@ -212,10 +194,7 @@
       color: var(--text);
     }
 
-    .mobile-menu a:hover,
-    .mobile-menu a:active {
-      background: var(--surface);
-    }
+    .mobile-menu a:hover { background: var(--surface); }
 
     /* Buttons */
     .btn {
@@ -231,6 +210,7 @@
       border: 1px solid transparent;
       cursor: pointer;
       white-space: nowrap;
+      font-family: inherit;
       transition: background-color 0.16s ease, border-color 0.16s ease, opacity 0.16s ease, transform 0.16s ease;
     }
 
@@ -261,9 +241,13 @@
       font-size: 0.94rem;
     }
 
-    /* Hero */
+    /* 2-Column Editorial Hero */
     .hero {
-      padding: 88px 0 64px;
+      padding: 56px 0 64px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 44px;
+      align-items: center;
     }
 
     .eyebrow {
@@ -277,7 +261,7 @@
       font-size: 0.78rem;
       font-weight: 500;
       color: var(--muted);
-      margin-bottom: 22px;
+      margin-bottom: 18px;
     }
 
     .eyebrow-dot {
@@ -288,31 +272,85 @@
     }
 
     h1 {
-      margin: 0 0 18px;
-      max-width: 720px;
-      font-size: clamp(2.15rem, 4.8vw, 3.35rem);
+      margin: 0 0 16px;
+      font-size: clamp(2.1rem, 4.2vw, 3.15rem);
       font-weight: 700;
-      line-height: 1.1;
-      letter-spacing: -0.038em;
+      line-height: 1.08;
+      letter-spacing: -0.036em;
     }
 
     .hero-sub {
-      margin: 0 0 30px;
-      max-width: 600px;
-      font-size: 1.06rem;
+      margin: 0 0 26px;
+      font-size: 1.02rem;
       color: var(--muted);
       line-height: 1.65;
+      max-width: 520px;
     }
 
     .cta-row {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .social-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .social-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--muted);
+      text-decoration: none;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .social-chip:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    .hero-media {
+      margin: 0;
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      box-shadow: 0 24px 60px -28px rgba(0, 0, 0, 0.35);
+    }
+
+    .hero-media img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+
+    .hero-caption {
+      padding: 11px 14px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
     }
 
     /* Sections */
     section {
-      padding: 72px 0;
+      padding: 64px 0;
       border-top: 1px solid var(--border);
     }
 
@@ -322,212 +360,241 @@
       align-items: flex-end;
       flex-wrap: wrap;
       gap: 16px;
-      margin-bottom: 36px;
+      margin-bottom: 32px;
     }
 
     .section-kicker {
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 0.08em;
       color: var(--accent);
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
 
     .section-head h2 {
       margin: 0;
-      font-size: clamp(1.5rem, 2.8vw, 2rem);
+      font-size: clamp(1.45rem, 2.6vw, 1.9rem);
       font-weight: 700;
       letter-spacing: -0.028em;
       line-height: 1.2;
     }
 
     .section-desc {
-      margin: 8px 0 0;
+      margin: 6px 0 0;
       color: var(--muted);
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       max-width: 540px;
     }
 
-    /* About */
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1.2fr 1fr;
-      gap: 36px;
-      align-items: start;
-    }
-
-    .about-copy p {
-      margin: 0 0 14px;
-      color: var(--muted);
-      font-size: 0.98rem;
-      line-height: 1.7;
-    }
-
-    .about-copy p:last-child { margin-bottom: 0; }
-
-    .focus-list {
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      overflow: hidden;
-      background: var(--surface);
-    }
-
-    .focus-item {
-      padding: 16px 18px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .focus-item:last-child { border-bottom: none; }
-
-    .focus-item strong {
-      display: block;
-      font-size: 0.92rem;
-      margin-bottom: 3px;
-    }
-
-    .focus-item span {
-      font-size: 0.84rem;
-      color: var(--muted);
-    }
-
-    /* Featured Built Product (MacSweep) */
-    .featured-product {
-      display: grid;
-      grid-template-columns: 1.2fr 1fr;
-      gap: 28px;
-      align-items: center;
-      padding: 28px;
-      border-radius: 18px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      margin-bottom: 32px;
-    }
-
-    .product-head {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      margin-bottom: 14px;
-    }
-
-    .product-head img {
-      width: 52px;
-      height: 52px;
-      border-radius: 12px;
-    }
-
-    .product-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.74rem;
-      font-weight: 600;
-      color: #10b981;
-      margin-bottom: 2px;
-    }
-
-    .featured-product h3 {
-      margin: 0;
-      font-size: 1.35rem;
-      letter-spacing: -0.02em;
-    }
-
-    .featured-product p {
-      margin: 0 0 18px;
-      color: var(--muted);
-      font-size: 0.92rem;
-    }
-
-    .product-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .product-specs {
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      background: var(--surface-elevated);
-      padding: 16px 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      font-size: 0.84rem;
-    }
-
-    .spec-row {
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .spec-row:last-child {
-      padding-bottom: 0;
-      border-bottom: none;
-    }
-
-    .spec-row span { color: var(--muted); }
-    .spec-row strong { font-weight: 600; text-align: right; }
-
-    /* Tools Bento Grid */
-    .sub-heading {
-      font-size: 0.86rem;
-      font-weight: 600;
-      color: var(--muted);
-      margin: 0 0 14px;
-    }
-
-    .bento-grid {
+    /* 3-Pillar About Grid */
+    .pillars-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--border);
       border: 1px solid var(--border);
       border-radius: 16px;
       overflow: hidden;
-      background: var(--border);
-      gap: 1px;
     }
 
-    .bento-cell {
+    .pillar-card {
       background: var(--bg);
-      padding: 22px 20px;
+      padding: 24px 22px;
       display: flex;
       flex-direction: column;
       gap: 8px;
       transition: background-color 0.16s ease;
     }
 
-    .bento-cell:hover { background: var(--surface); }
+    .pillar-card:hover { background: var(--surface); }
 
-    .cell-top {
+    .pillar-num {
+      font-size: 0.74rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--subtle);
+      margin-bottom: 4px;
+    }
+
+    .pillar-card h3 {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 630;
+    }
+
+    .pillar-card p {
+      margin: 0;
+      font-size: 0.87rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    /* Side-by-Side Shared Tools Grid */
+    .tools-pair {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+
+    .tool-card {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: var(--surface);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      transition: border-color 0.16s ease;
+    }
+
+    .tool-card:hover { border-color: var(--border-strong); }
+
+    .tool-head {
       display: flex;
       align-items: center;
-      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+
+    .tool-head img,
+    .tool-icon-box {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      flex-shrink: 0;
+    }
+
+    .tool-icon-box {
+      border: 1px solid var(--border);
+      background: var(--surface-elevated);
+      display: grid;
+      place-items: center;
+    }
+
+    .tool-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: #10b981;
+      margin-bottom: 2px;
+    }
+
+    .tool-card h3 {
+      margin: 0;
+      font-size: 1.2rem;
+      letter-spacing: -0.02em;
+    }
+
+    .tool-card p {
+      margin: 0 0 14px;
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .tool-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tool-tag {
+      font-size: 0.74rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-elevated);
+      color: var(--muted);
+    }
+
+    .tool-actions {
+      display: flex;
+      flex-wrap: wrap;
       gap: 8px;
     }
 
-    .cell-cat {
-      font-size: 0.72rem;
+    /* Skill Spotlight Banner */
+    .skill-spotlight {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 20px 24px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface-elevated);
+      margin-bottom: 32px;
+    }
+
+    .skill-spotlight-copy strong {
+      display: block;
+      font-size: 0.98rem;
+      margin-bottom: 3px;
+    }
+
+    .skill-spotlight-copy span {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .skill-spotlight-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Daily Stack Compact Grid */
+    .sub-heading {
+      font-size: 0.84rem;
       font-weight: 600;
-      padding: 2px 8px;
+      color: var(--subtle);
+      margin: 0 0 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .stack-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .stack-item {
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .stack-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .stack-top strong { font-size: 0.9rem; }
+
+    .stack-cat {
+      font-size: 0.7rem;
+      padding: 2px 7px;
       border-radius: 999px;
       border: 1px solid var(--border);
-      color: var(--muted);
+      color: var(--subtle);
     }
 
-    .bento-cell h4 {
+    .stack-item p {
       margin: 0;
-      font-size: 0.96rem;
-      font-weight: 620;
-    }
-
-    .bento-cell p {
-      margin: 0;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       color: var(--muted);
-      line-height: 1.5;
+      line-height: 1.45;
     }
 
     /* Video Filter & Grid */
@@ -544,7 +611,7 @@
       font-family: inherit;
       font-size: 0.8rem;
       font-weight: 500;
-      padding: 6px 12px;
+      padding: 6px 13px;
       border-radius: 999px;
       cursor: pointer;
       transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
@@ -598,7 +665,7 @@
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, rgba(0, 0, 0, 0.45) 0%, rgba(0, 0, 0, 0.15) 50%, rgba(0, 0, 0, 0.6) 100%);
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.45) 0%, rgba(0, 0, 0, 0.12) 50%, rgba(0, 0, 0, 0.58) 100%);
       z-index: 0;
     }
 
@@ -617,20 +684,21 @@
     .video-platform {
       padding: 3px 8px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(6px);
       font-weight: 600;
     }
 
     .video-duration {
       font-variant-numeric: tabular-nums;
-      opacity: 0.8;
+      opacity: 0.88;
     }
 
     .play-circle {
-      width: 40px;
-      height: 40px;
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
-      background: rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.18);
       backdrop-filter: blur(8px);
       display: grid;
       place-items: center;
@@ -638,7 +706,7 @@
     }
 
     .video-body {
-      padding: 16px;
+      padding: 15px 16px;
       display: flex;
       flex-direction: column;
       gap: 6px;
@@ -647,22 +715,29 @@
 
     .video-body h3 {
       margin: 0;
-      font-size: 0.96rem;
+      font-size: 0.94rem;
       font-weight: 620;
-      line-height: 1.35;
+      line-height: 1.38;
     }
 
     .video-body p {
       margin: 0;
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       color: var(--muted);
       line-height: 1.5;
+    }
+
+    .channels-bar {
+      margin-top: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
     }
 
     /* Footer */
     footer {
       border-top: 1px solid var(--border);
-      padding: 32px 0 44px;
+      padding: 30px 0 42px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
@@ -688,10 +763,11 @@
       text-decoration: underline;
     }
 
-    @media (max-width: 860px) {
-      .about-grid,
-      .featured-product { grid-template-columns: 1fr; }
-      .bento-grid,
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; gap: 28px; padding: 40px 0 48px; }
+      .tools-pair { grid-template-columns: 1fr; }
+      .pillars-grid,
+      .stack-grid,
       .videos-grid { grid-template-columns: repeat(2, 1fr); }
     }
 
@@ -699,14 +775,15 @@
       .nav-links,
       .nav-cta { display: none; }
       .menu-toggle { display: grid; }
-      .hero { padding: 48px 0 36px; }
-      section { padding: 52px 0; }
-      .featured-product { padding: 20px; }
-      .bento-grid,
+      section { padding: 48px 0; }
+      .pillars-grid,
+      .stack-grid,
       .videos-grid { grid-template-columns: 1fr; }
       .btn, .filter-pill { min-height: 42px; }
       .cta-row .btn,
-      .product-actions .btn { width: 100%; }
+      .tool-actions .btn,
+      .skill-spotlight-actions .btn,
+      .channels-bar .btn { width: 100%; }
       footer { flex-direction: column; align-items: flex-start; }
     }
   </style>
@@ -725,7 +802,7 @@
         <a href="skills.html">Skill</a>
       </nav>
       <div class="nav-right">
-        <a href="#tools" class="btn btn-primary nav-cta">Khám phá công cụ</a>
+        <a href="skills.html" class="btn btn-primary nav-cta">Thư viện Skill</a>
         <button class="menu-toggle" id="menuToggle" aria-label="Mở menu" aria-expanded="false" aria-controls="mobileMenu">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/></svg>
         </button>
@@ -740,74 +817,65 @@
   </header>
 
   <main>
+    <!-- 2-Column Editorial Hero -->
     <section class="hero container" style="border-top:none;">
-      <div class="eyebrow">
-        <span class="eyebrow-dot" aria-hidden="true"></span>
-        <span>hauvanvo.com · Công nghệ &amp; AI</span>
+      <div>
+        <div class="eyebrow">
+          <span class="eyebrow-dot" aria-hidden="true"></span>
+          <span>hauvanvo.com · Công nghệ &amp; AI</span>
+        </div>
+
+        <h1>Chia sẻ Công nghệ, AI &amp; những công cụ thực chiến.</h1>
+        <p class="hero-sub">
+          Mình là <strong>Hậu Văn Vở</strong>. Mình trải nghiệm AI mới, quay video hướng dẫn ngắn gọn dễ áp dụng và chia sẻ miễn phí những công cụ nhỏ gọn mình làm cùng AI.
+        </p>
+
+        <div class="cta-row">
+          <a href="#videos" class="btn btn-primary btn-lg">Xem Video mới nhất</a>
+          <a href="#tools" class="btn btn-secondary btn-lg">Công cụ &amp; Skill</a>
+        </div>
+
+        <div class="social-row">
+          <a href="https://www.youtube.com/@hauvanvo34" target="_blank" rel="noopener" class="social-chip">YouTube @hauvanvo34 ↗</a>
+          <a href="https://www.tiktok.com/@hauvanvo.ai" target="_blank" rel="noopener" class="social-chip">TikTok @hauvanvo.ai ↗</a>
+          <a href="https://www.facebook.com/hauvanvoxai" target="_blank" rel="noopener" class="social-chip">Facebook @hauvanvoxai ↗</a>
+        </div>
       </div>
 
-      <h1>Xin chào, mình là Hậu Văn Vở.</h1>
-      <p class="hero-sub">
-        Mình làm nội dung chia sẻ về <strong>Công nghệ &amp; AI</strong> ứng dụng vào công việc hằng ngày, kèm theo những công cụ nhỏ gọn mình làm ra để chia sẻ miễn phí cho mọi người.
-      </p>
-
-      <div class="cta-row">
-        <a href="#videos" class="btn btn-primary btn-lg">Xem video Công nghệ &amp; AI</a>
-        <a href="#tools" class="btn btn-secondary btn-lg">Công cụ mình chia sẻ</a>
-      </div>
-
-      <div style="margin-top:20px;display:flex;flex-wrap:wrap;gap:18px;font-size:0.86rem;color:var(--muted);">
-        <a href="https://www.youtube.com/@hauvanvo34" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center;gap:6px;">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/></svg>
-          <span>YouTube @hauvanvo34</span>
-        </a>
-        <a href="https://www.tiktok.com/@hauvanvo.ai" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center;gap:6px;">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg>
-          <span>TikTok @hauvanvo.ai</span>
-        </a>
-        <a href="https://www.facebook.com/hauvanvoxai" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center;gap:6px;">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
-          <span>Facebook @hauvanvoxai</span>
-        </a>
-      </div>
+      <figure class="hero-media">
+        <img src="assets/hauvanvo-portrait.webp" alt="Hậu Văn Vở — AI: Shaping Human-Centered Innovation">
+        <figcaption class="hero-caption">
+          <span>Hậu Văn Vở · Công nghệ &amp; AI</span>
+          <span>hauvanvo.com</span>
+        </figcaption>
+      </figure>
     </section>
 
-    <!-- Giới thiệu -->
+    <!-- Giới thiệu: 3-Pillar Bento -->
     <section id="about" class="container">
       <div class="section-head">
         <div>
           <div class="section-kicker">Giới thiệu</div>
-          <h2>Chia sẻ Công nghệ &amp; AI theo cách dễ hiểu nhất.</h2>
+          <h2>Làm thật, chia sẻ gọn và áp dụng được ngay.</h2>
         </div>
       </div>
 
-      <div class="about-grid">
-        <div class="about-copy">
-          <figure class="about-photo">
-            <img src="assets/hauvanvo-portrait.webp" alt="Hậu Văn Vở — AI: Shaping Human-Centered Innovation" loading="lazy">
-          </figure>
-          <p>
-            Mình dành thời gian trải nghiệm các công cụ AI mới, tự động hóa công việc và công nghệ trên macOS, sau đó đúc kết lại thành những video ngắn gọn, dễ áp dụng ngay.
-          </p>
-          <p>
-            Thỉnh thoảng khi gặp vấn đề chưa có công cụ ưng ý, mình kết hợp cùng AI làm ra luôn phần mềm nhỏ để dùng và chia sẻ miễn phí lại cho cộng đồng (như <strong>MacSweep</strong>, <strong>PDFLabs</strong>).
-          </p>
-        </div>
-
-        <div class="focus-list">
-          <div class="focus-item">
-            <strong>Nội dung Công nghệ &amp; AI</strong>
-            <span>Review công cụ AI mới, mẹo dùng AI Agent và ứng dụng thực tế vào công việc.</span>
-          </div>
-          <div class="focus-item">
-            <strong>Video chia sẻ thực chiến</strong>
-            <span>Ngắn gọn, đi thẳng vào vấn đề, xem xong có thể làm theo được ngay.</span>
-          </div>
-          <div class="focus-item">
-            <strong>Công cụ chia sẻ miễn phí</strong>
-            <span>Những tiện ích nhỏ mình tự làm hoặc đang dùng hằng ngày để tối ưu máy Mac &amp; hiệu suất.</span>
-          </div>
-        </div>
+      <div class="pillars-grid">
+        <article class="pillar-card">
+          <span class="pillar-num">01</span>
+          <h3>Nội dung Công nghệ &amp; AI</h3>
+          <p>Trải nghiệm công cụ AI mới, chạy Local AI trên máy cá nhân và biến quy trình phức tạp thành mẹo dễ dùng.</p>
+        </article>
+        <article class="pillar-card">
+          <span class="pillar-num">02</span>
+          <h3>Video hướng dẫn thực chiến</h3>
+          <p>Chia sẻ từng bước qua YouTube và TikTok: đi thẳng vào vấn đề, xem xong có thể làm theo ngay.</p>
+        </article>
+        <article class="pillar-card">
+          <span class="pillar-num">03</span>
+          <h3>Công cụ &amp; Skill miễn phí</h3>
+          <p>Chia sẻ lại các phần mềm nhỏ gọn (MacSweep, PDFLabs) và bộ AI Skill mình tự dùng hằng ngày.</p>
+        </article>
       </div>
     </section>
 
@@ -816,157 +884,109 @@
       <div class="section-head">
         <div>
           <div class="section-kicker">Công cụ chia sẻ</div>
-          <h2>Phần mềm mình chia sẻ &amp; bộ đồ nghề hằng ngày.</h2>
-          <p class="section-desc">Các tiện ích miễn phí mình làm ra để chia sẻ cùng bộ công cụ Công nghệ &amp; AI mình dùng mỗi ngày.</p>
+          <h2>Phần mềm miễn phí &amp; bộ đồ nghề hằng ngày.</h2>
+          <p class="section-desc">Các công cụ mình tự làm hoặc đóng gói để chia sẻ lại, cùng những app mình dùng mỗi ngày.</p>
         </div>
       </div>
 
-      <!-- Featured Tools Shared by Hậu -->
-      <div class="featured-product">
-        <div>
-          <div class="product-head">
-            <img src="assets/macsweep-icon.webp" alt="Logo MacSweep">
-            <div>
-              <div class="product-tag">● Công cụ mình tạo · Miễn phí</div>
-              <h3>MacSweep cho macOS</h3>
+      <div class="tools-pair">
+        <!-- MacSweep -->
+        <article class="tool-card">
+          <div>
+            <div class="tool-head">
+              <img src="assets/macsweep-icon.webp" alt="Logo MacSweep">
+              <div>
+                <span class="tool-badge">● macOS Native · Apple Notarized</span>
+                <h3>MacSweep</h3>
+              </div>
+            </div>
+            <p>Dọn dẹp ổ cứng macOS an toàn: Bản đồ ô vuông Treemap, quét trùng lặp SHA-256, dọn sâu CapCut/Ollama/Dev, gỡ app sạch sẽ &amp; Menu Bar.</p>
+            <div class="tool-tags">
+              <span class="tool-tag">macOS 14+ Universal</span>
+              <span class="tool-tag">Trash-first</span>
+              <span class="tool-tag">Miễn phí</span>
             </div>
           </div>
-          <p>
-            Công cụ dọn dẹp ổ cứng macOS viết thuần SwiftUI: Bản đồ ô vuông Treemap, quét file trùng lặp SHA-256, dọn sâu CapCut/AI Models/Chat/Dev, gỡ ứng dụng sạch sẽ và giám sát Menu Bar.
-          </p>
-          <div class="product-actions">
-            <a href="https://hauvuvan.github.io/MacSweep-Download/" target="_blank" rel="noopener" class="btn btn-primary">
-              Xem trang giới thiệu &amp; Tải về
-            </a>
-            <a href="https://github.com/hauvuvan/MacSweep-Download/releases/download/v1.0.0/MacSweep-1.0.0-Installer.pkg" class="btn btn-secondary">
-              Tải nhanh .PKG (v1.0.0)
-            </a>
+          <div class="tool-actions">
+            <a href="https://hauvuvan.github.io/MacSweep-Download/" target="_blank" rel="noopener" class="btn btn-primary">Trang tải &amp; Giới thiệu</a>
+            <a href="https://github.com/hauvuvan/MacSweep-Download/releases/download/v1.0.0/MacSweep-1.0.0-Installer.pkg" class="btn btn-secondary">Tải .PKG</a>
           </div>
-        </div>
+        </article>
 
-        <div class="product-specs">
-          <div class="spec-row">
-            <span>Nền tảng</span>
-            <strong>macOS 14+ (M1–M4 &amp; Intel)</strong>
+        <!-- PDFLabs -->
+        <article class="tool-card">
+          <div>
+            <div class="tool-head">
+              <div class="tool-icon-box" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+              </div>
+              <div>
+                <span class="tool-badge">● Chạy 100% Local · Bảo mật</span>
+                <h3>PDFLabs</h3>
+              </div>
+            </div>
+            <p>Xử lý tài liệu trên máy cá nhân không upload lên mạng: Đóng &amp; xóa watermark PDF hàng loạt, chuyển Word sang PDF (tới 100 file) và PDF ↔ Ảnh.</p>
+            <div class="tool-tags">
+              <span class="tool-tag">macOS start.command</span>
+              <span class="tool-tag">Python 3.9+</span>
+              <span class="tool-tag">Mã nguồn mở</span>
+            </div>
           </div>
-          <div class="spec-row">
-            <span>Bảo mật</span>
-            <strong>Apple Developer ID &amp; Notarized</strong>
+          <div class="tool-actions">
+            <a href="https://github.com/hauvuvan/PDFLab" target="_blank" rel="noopener" class="btn btn-primary">Xem trên GitHub ↗</a>
+            <a href="https://github.com/hauvuvan/PDFLab/archive/refs/heads/main.zip" class="btn btn-secondary">Tải .ZIP</a>
           </div>
-          <div class="spec-row">
-            <span>Cơ chế xóa</span>
-            <strong>Dry-run → Chuyển vào Trash</strong>
-          </div>
-          <div class="spec-row">
-            <span>Tác giả</span>
-            <strong>Hậu Văn Vở &amp; AI</strong>
-          </div>
+        </article>
+      </div>
+
+      <!-- AI Skill Spotlight -->
+      <div class="skill-spotlight">
+        <div class="skill-spotlight-copy">
+          <strong>Thư viện AI Skill — Nổi bật: explainer3d-reel</strong>
+          <span>Tổng hợp các Skill sử dụng AI thực chiến kèm hướng dẫn chi tiết &amp; file tải về (tạo video 3D kiểu Zack D Films...).</span>
+        </div>
+        <div class="skill-spotlight-actions">
+          <a href="skill-explainer3d-reel.html" class="btn btn-secondary">Xem explainer3d-reel</a>
+          <a href="skills.html" class="btn btn-primary">Mở trang Skill →</a>
         </div>
       </div>
 
-      <div class="featured-product">
-        <div>
-          <div class="product-head">
-            <div style="width:52px;height:52px;border-radius:12px;border:1px solid var(--border);background:var(--surface-elevated);display:grid;place-items:center;flex-shrink:0;" aria-hidden="true">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
-            </div>
-            <div>
-              <div class="product-tag">● Công cụ chia sẻ · Chạy Local</div>
-              <h3>PDFLabs — Bộ công cụ xử lý PDF</h3>
-            </div>
-          </div>
-          <p>
-            Bộ công cụ xử lý tài liệu chạy trực tiếp trên máy cá nhân (bảo mật tuyệt đối): Đóng &amp; xóa watermark PDF hàng loạt, chuyển Word sang PDF (tới 100 file), xuất PDF sang ảnh và ghép ảnh thành PDF.
-          </p>
-          <div class="product-actions">
-            <a href="https://github.com/hauvuvan/PDFLab" target="_blank" rel="noopener" class="btn btn-primary">
-              Xem &amp; Tải trên GitHub ↗
-            </a>
-            <a href="https://github.com/hauvuvan/PDFLab/archive/refs/heads/main.zip" class="btn btn-secondary">
-              Tải nhanh (.ZIP)
-            </a>
-          </div>
+      <p class="sub-heading">Công cụ mình dùng hằng ngày</p>
+      <div class="stack-grid">
+        <div class="stack-item">
+          <div class="stack-top"><strong>Antigravity / AI Agents</strong><span class="stack-cat">Lập trình</span></div>
+          <p>Biến ý tưởng thành phần mềm &amp; tự động hóa nhanh chóng.</p>
         </div>
-
-        <div class="product-specs">
-          <div class="spec-row">
-            <span>Chạy trên máy</span>
-            <strong>macOS (bấm đúp start.command)</strong>
-          </div>
-          <div class="spec-row">
-            <span>Tính năng chính</span>
-            <strong>Watermark, Word → PDF, PDF ↔ Ảnh</strong>
-          </div>
-          <div class="spec-row">
-            <span>Quyền riêng tư</span>
-            <strong>100% Local · Không upload lên mạng</strong>
-          </div>
-          <div class="spec-row">
-            <span>Yêu cầu</span>
-            <strong>Python 3.9+ (LibreOffice cho Word)</strong>
-          </div>
+        <div class="stack-item">
+          <div class="stack-top"><strong>Xcode &amp; SwiftUI</strong><span class="stack-cat">macOS</span></div>
+          <p>Phát triển ứng dụng native nhẹ, mượt cho Apple Silicon.</p>
         </div>
-      </div>
-
-      <p class="sub-heading">Công cụ mình sử dụng hằng ngày</p>
-      <div class="bento-grid">
-        <article class="bento-cell">
-          <div class="cell-top">
-            <h4>Antigravity / AI Agents</h4>
-            <span class="cell-cat">Lập trình</span>
-          </div>
-          <p>Trợ lý code &amp; tự động hóa giúp mình từ ý tưởng đến sản phẩm chạy thật trong thời gian ngắn.</p>
-        </article>
-
-        <article class="bento-cell">
-          <div class="cell-top">
-            <h4>Xcode &amp; SwiftUI</h4>
-            <span class="cell-cat">macOS</span>
-          </div>
-          <p>Xây dựng ứng dụng native cho Mac nhẹ, mượt, tận dụng tối đa hiệu năng Apple Silicon.</p>
-        </article>
-
-        <article class="bento-cell">
-          <div class="cell-top">
-            <h4>CapCut Desktop</h4>
-            <span class="cell-cat">Video</span>
-          </div>
-          <p>Dựng video ngắn, cắt ghép nhanh và thêm phụ đề trực quan cho các nội dung chia sẻ.</p>
-        </article>
-
-        <article class="bento-cell">
-          <div class="cell-top">
-            <h4>Raycast</h4>
-            <span class="cell-cat">Năng suất</span>
-          </div>
-          <p>Mở app, quản lý clipboard, chạy lệnh nhanh bằng bàn phím trên macOS.</p>
-        </article>
-
-        <article class="bento-cell">
-          <div class="cell-top">
-            <h4>Ollama / Local AI</h4>
-            <span class="cell-cat">AI Local</span>
-          </div>
-          <p>Chạy thử nghiệm các mô hình LLM trực tiếp trên máy Mac không phụ thuộc mạng.</p>
-        </article>
-
-        <article class="bento-cell">
-          <div class="cell-top">
-            <h4>GitHub &amp; Cloudflare</h4>
-            <span class="cell-cat">Hạ tầng</span>
-          </div>
-          <p>Lưu trữ mã nguồn, phát hành bản cài đặt và triển khai web nhanh gọn.</p>
-        </article>
+        <div class="stack-item">
+          <div class="stack-top"><strong>CapCut Desktop</strong><span class="stack-cat">Video</span></div>
+          <p>Dựng video ngắn, cắt nhịp nhanh &amp; làm phụ đề trực quan.</p>
+        </div>
+        <div class="stack-item">
+          <div class="stack-top"><strong>Raycast</strong><span class="stack-cat">Năng suất</span></div>
+          <p>Điều khiển mọi thao tác nhanh bằng bàn phím trên Mac.</p>
+        </div>
+        <div class="stack-item">
+          <div class="stack-top"><strong>Ollama / Local AI</strong><span class="stack-cat">AI Local</span></div>
+          <p>Thử nghiệm các mô hình AI trực tiếp trên máy không cần mạng.</p>
+        </div>
+        <div class="stack-item">
+          <div class="stack-top"><strong>GitHub &amp; Cloudflare</strong><span class="stack-cat">Hạ tầng</span></div>
+          <p>Lưu trữ mã nguồn, phát hành bản cài đặt và triển khai web.</p>
+        </div>
       </div>
     </section>
 
-    <!-- Video chia sẻ -->
+    <!-- Video -->
     <section id="videos" class="container">
       <div class="section-head">
         <div>
-          <div class="section-kicker">Video chia sẻ</div>
+          <div class="section-kicker">Video</div>
           <h2>Công nghệ, AI &amp; góc chia sẻ thực tế.</h2>
-          <p class="section-desc">Các video mình chia sẻ về xu hướng AI, công cụ công nghệ mới và mẹo tối ưu trên macOS.</p>
+          <p class="section-desc">Video hướng dẫn từ kênh YouTube @hauvanvo34 và TikTok @hauvanvo.ai.</p>
         </div>
 
         <div class="filter-pills" role="group" aria-label="Lọc video theo chủ đề">
@@ -979,16 +999,10 @@
 
       <div class="videos-grid" id="videosGrid"></div>
 
-      <div style="margin-top:24px;display:flex;flex-wrap:wrap;gap:10px;">
-        <a href="https://www.youtube.com/@hauvanvo34" target="_blank" rel="noopener" class="btn btn-secondary">
-          Mở kênh YouTube @hauvanvo34 ↗
-        </a>
-        <a href="https://www.tiktok.com/@hauvanvo.ai" target="_blank" rel="noopener" class="btn btn-secondary">
-          Mở kênh TikTok @hauvanvo.ai ↗
-        </a>
-        <a href="https://www.facebook.com/hauvanvoxai" target="_blank" rel="noopener" class="btn btn-secondary">
-          Facebook @hauvanvoxai ↗
-        </a>
+      <div class="channels-bar">
+        <a href="https://www.youtube.com/@hauvanvo34" target="_blank" rel="noopener" class="btn btn-secondary">YouTube @hauvanvo34 ↗</a>
+        <a href="https://www.tiktok.com/@hauvanvo.ai" target="_blank" rel="noopener" class="btn btn-secondary">TikTok @hauvanvo.ai ↗</a>
+        <a href="https://www.facebook.com/hauvanvoxai" target="_blank" rel="noopener" class="btn btn-secondary">Facebook @hauvanvoxai ↗</a>
       </div>
     </section>
   </main>
@@ -1001,12 +1015,12 @@
       <a href="https://www.tiktok.com/@hauvanvo.ai" target="_blank" rel="noopener">TikTok</a>
       <a href="https://www.facebook.com/hauvanvoxai" target="_blank" rel="noopener">Facebook</a>
       <a href="https://hauvuvan.github.io/MacSweep-Download/" target="_blank" rel="noopener">MacSweep</a>
+      <a href="https://github.com/hauvuvan/PDFLab" target="_blank" rel="noopener">PDFLabs</a>
       <a href="https://github.com/hauvuvan" target="_blank" rel="noopener">GitHub</a>
     </div>
   </footer>
 
   <script>
-    // Video thật từ kênh YouTube @hauvanvo34 & TikTok @hauvanvo.ai
     const VIDEOS = [
       {
         title: "Dùng ChatGPT/Claude dựng video ngay trong CapCut — Hướng dẫn từ A đến Z",
