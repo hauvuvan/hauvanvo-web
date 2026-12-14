@@ -6,7 +6,7 @@
   <meta name="color-scheme" content="light dark">
   <title>explainer3d-reel — Tạo video 3D giải thích kiểu Zack D Films | Hậu Văn Vở</title>
   <meta name="description" content="Hướng dẫn chi tiết Skill explainer3d-reel cho Claude Code: tự động viết kịch bản 8 nhịp, tạo 19 cảnh 3D cutaway, dựng video 1080x1920 với chi phí ~$2.61/video.">
-  <link rel="icon" type="image/png" href="assets/macsweep-icon.png">
+  <link rel="icon" type="image/webp" href="assets/macsweep-icon.webp">
   <style>
     :root {
       color-scheme: light dark;
@@ -752,25 +752,25 @@ Ten seconds later, someone is banging on it. It's your neighbor. "Got room in th
         Để giữ đúng 1 tạo hình xuyên suốt 19 cảnh, Skill tạo 1 ảnh <strong>Cast Sheet</strong> rồi dùng lệnh <code>shots.py crop</code> cắt riêng từng đối tượng (<code>HERO</code>, <code>NEIGHBOR</code>, <code>CONTAINER</code>, <code>SETTING</code>) — tuyệt đối không dùng nguyên tấm Cast Sheet làm ref để tránh AI vẽ lặp bố cục.
       </p>
       <figure>
-        <img src="assets/explainer3d-reel/cast.jpg" alt="Cast Sheet gốc của ví dụ shipping-container-bunker" loading="lazy">
+        <img src="assets/explainer3d-reel/cast.webp" alt="Cast Sheet gốc của ví dụ shipping-container-bunker" loading="lazy">
         <figcaption>Cast Sheet gốc (<code>refs/cast.jpg</code>) dùng để cố định phong cách hoạt hình 3D và trang phục nhân vật.</figcaption>
       </figure>
 
       <div class="refs-grid">
         <div class="ref-card">
-          <img src="assets/explainer3d-reel/hero.jpg" alt="Nhân vật chính (HERO)" loading="lazy">
+          <img src="assets/explainer3d-reel/hero.webp" alt="Nhân vật chính (HERO)" loading="lazy">
           <span>HERO</span>
         </div>
         <div class="ref-card">
-          <img src="assets/explainer3d-reel/neighbor.jpg" alt="Ông hàng xóm (NEIGHBOR)" loading="lazy">
+          <img src="assets/explainer3d-reel/neighbor.webp" alt="Ông hàng xóm (NEIGHBOR)" loading="lazy">
           <span>NEIGHBOR</span>
         </div>
         <div class="ref-card">
-          <img src="assets/explainer3d-reel/container.jpg" alt="Thùng container (CONTAINER)" loading="lazy">
+          <img src="assets/explainer3d-reel/container.webp" alt="Thùng container (CONTAINER)" loading="lazy">
           <span>CONTAINER</span>
         </div>
         <div class="ref-card">
-          <img src="assets/explainer3d-reel/setting.jpg" alt="Bối cảnh sân sau (SETTING)" loading="lazy">
+          <img src="assets/explainer3d-reel/setting.webp" alt="Bối cảnh sân sau (SETTING)" loading="lazy">
           <span>SETTING</span>
         </div>
       </div>
@@ -780,7 +780,7 @@ Ten seconds later, someone is banging on it. It's your neighbor. "Got room in th
         Chạy <code>shots.py images --parallel 10</code> để tạo đồng thời 19 cảnh từ các ảnh tham chiếu tương ứng, sau đó ghép thành bảng <code>stills_sheet.jpg</code> để kiểm tra lỗi trước khi tốn tiền render video.
       </p>
       <figure>
-        <img src="assets/explainer3d-reel/stills_sheet.jpg" alt="Bảng tổng hợp 19 ảnh tĩnh 3D cutaway" loading="lazy">
+        <img src="assets/explainer3d-reel/stills_sheet.webp" alt="Bảng tổng hợp 19 ảnh tĩnh 3D cutaway" loading="lazy">
         <figcaption><code>stills_sheet.jpg</code> — Toàn bộ 19 ảnh tĩnh 3D cutaway được tạo bằng <code>gpt-image-2</code>.</figcaption>
       </figure>
 
@@ -789,7 +789,7 @@ Ten seconds later, someone is banging on it. It's your neighbor. "Got room in th
         Chạy <code>shots.py clips</code> qua model <code>seedance-1.0-pro-fast</code> (720p) để tạo chuyển động vật lý (xe hơi đè bẹp nóc container, container nổi lên như bóng bãi biển, khối bê tông...).
       </p>
       <figure>
-        <img src="assets/explainer3d-reel/clips_sheet.jpg" alt="Bảng tổng hợp các frame từ 19 clip chuyển động" loading="lazy">
+        <img src="assets/explainer3d-reel/clips_sheet.webp" alt="Bảng tổng hợp các frame từ 19 clip chuyển động" loading="lazy">
         <figcaption><code>clips_sheet.jpg</code> — Các clip chuyển động trước khi ghép nhạc và phụ đề.</figcaption>
       </figure>
 
@@ -798,7 +798,7 @@ Ten seconds later, someone is banging on it. It's your neighbor. "Got room in th
         Script <code>build.py</code> tự động co giãn từng clip khớp đúng từng từ của giọng đọc, upscale lên 1080×1920, thêm camera zoom/drift, <strong>motion-blur whip 3-frame</strong> ở mỗi điểm cắt, nhạc nền + tiếng whoosh (<code>sound.py</code>) và phụ đề Arimo 80px.
       </p>
       <figure>
-        <img src="assets/explainer3d-reel/video_sheet.jpg" alt="Thành phẩm video 1080x1920 hoàn chỉnh kèm phụ đề" loading="lazy">
+        <img src="assets/explainer3d-reel/video_sheet.webp" alt="Thành phẩm video 1080x1920 hoàn chỉnh kèm phụ đề" loading="lazy">
         <figcaption><code>video_sheet.jpg</code> — Thành phẩm 1080×1920 hoàn chỉnh với phụ đề trắng canh giữa theo nhịp đọc.</figcaption>
       </figure>
 
@@ -824,6 +824,12 @@ Ten seconds later, someone is banging on it. It's your neighbor. "Got room in th
         </div>
         <pre><code>Use the explainer3d-reel skill: if you put a pool on your roof, you get a sky pool.</code></pre>
       </div>
+
+      <h2>5. Nguồn &amp; Tác giả</h2>
+      <ul>
+        <li><strong>Skill gốc:</strong> <code>explainer3d-reel</code> (phong cách kể chuyện 3D giải thích của <strong>Zack D Films</strong>, phát triển cho Claude Code; font đi kèm: Arimo — Apache 2.0 &amp; Inter — SIL Open Font License).</li>
+        <li><strong>Tổng hợp, Việt hóa hướng dẫn &amp; chia sẻ:</strong> <strong>Hậu Văn Vở</strong> (<a href="https://hauvanvo.com" target="_blank" rel="noopener">hauvanvo.com</a>).</li>
+      </ul>
 
       <div class="dl-box">
         <div>
