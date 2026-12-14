@@ -89,6 +89,7 @@
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
       text-rendering: optimizeLegibility;
+      overflow-x: hidden;
     }
 
     a { color: inherit; }
@@ -163,6 +164,45 @@
       color: var(--text);
       font-weight: 600;
     }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .menu-toggle {
+      display: none;
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text);
+      place-items: center;
+      cursor: pointer;
+    }
+
+    .mobile-menu {
+      display: none;
+      border-top: 1px solid var(--border);
+      padding: 10px 5vw 16px;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .mobile-menu.open { display: flex; }
+
+    .mobile-menu a {
+      padding: 11px 12px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .mobile-menu a:hover { background: var(--surface); }
 
     .btn {
       display: inline-flex;
@@ -510,10 +550,17 @@
       .skills-grid { grid-template-columns: repeat(2, 1fr); }
     }
 
-    @media (max-width: 600px) {
-      .nav-links { display: none; }
+    @media (max-width: 680px) {
+      .nav-links,
+      .nav-cta { display: none; }
+      .menu-toggle { display: grid; }
+      .hero { padding: 48px 0 28px; }
       .skills-grid { grid-template-columns: 1fr; }
       .search-box { width: 100%; }
+      .btn, .filter-pill { min-height: 42px; }
+      .skill-actions { flex-wrap: wrap; }
+      .skill-actions .btn { flex: 1; }
+      footer { flex-direction: column; align-items: flex-start; }
     }
   </style>
 </head>
@@ -527,11 +574,22 @@
       <nav class="nav-links" aria-label="Điều hướng chính">
         <a href="index.html#about">Giới thiệu</a>
         <a href="index.html#tools">Công cụ</a>
-        <a href="index.html#videos">Video chia sẻ</a>
+        <a href="index.html#videos">Video</a>
         <a href="skills.html" aria-current="page">Skill</a>
       </nav>
-      <a href="index.html" class="btn btn-secondary">← Trang chủ</a>
+      <div class="nav-right">
+        <a href="index.html" class="btn btn-secondary nav-cta">← Trang chủ</a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Mở menu" aria-expanded="false" aria-controls="mobileMenu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/></svg>
+        </button>
+      </div>
     </div>
+    <nav class="mobile-menu" id="mobileMenu" aria-label="Menu di động">
+      <a href="index.html#about">Giới thiệu</a>
+      <a href="index.html#tools">Công cụ</a>
+      <a href="index.html#videos">Video</a>
+      <a href="skills.html">Skill</a>
+    </nav>
   </header>
 
   <main>
@@ -759,6 +817,15 @@
     });
 
     renderSkills();
+
+    const menuToggle = document.getElementById('menuToggle');
+    const mobileMenu = document.getElementById('mobileMenu');
+    if (menuToggle && mobileMenu) {
+      menuToggle.addEventListener('click', () => {
+        const isOpen = mobileMenu.classList.toggle('open');
+        menuToggle.setAttribute('aria-expanded', String(isOpen));
+      });
+    }
   </script>
 </body>
 </html>
